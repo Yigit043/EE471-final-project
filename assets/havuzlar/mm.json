@@ -1,0 +1,476 @@
+{
+ "bolum": "Makine Mühendisliği",
+ "donem": "2026-2027 Güz",
+ "dersler": [
+  {
+   "kod": "CHEM121",
+   "ad": "General Chemistry I",
+   "sinif": 1,
+   "kredi": "",
+   "saatler": [
+    "3-5",
+    "3-6",
+    "3-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CHEM141",
+   "ad": "General Chemistry Laboratory I",
+   "sinif": 1,
+   "kredi": "",
+   "saatler": [
+    "1-5",
+    "1-6"
+   ],
+   "lab": [
+    "1-5",
+    "1-6"
+   ]
+  },
+  {
+   "kod": "ENG101",
+   "ad": "Development of Reading and Writing Skills I",
+   "sinif": 1,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "4-1",
+    "4-2",
+    "4-3"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "MATH101",
+   "ad": "Pre Calculus",
+   "sinif": 1,
+   "kredi": "",
+   "saatler": [
+    "5-1",
+    "5-2"
+   ],
+   "lab": [],
+   "not": "Çevrim içi."
+  },
+  {
+   "kod": "MATH141",
+   "ad": "Basic Calculus I",
+   "sinif": 1,
+   "kredi": "(3-2)4",
+   "saatler": [
+    "1-2",
+    "1-3",
+    "1-4",
+    "5-3",
+    "5-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "ME101",
+   "ad": "Introduction to Mechanical Engineering",
+   "sinif": 1,
+   "kredi": "(2-0)2",
+   "saatler": [
+    "1-7",
+    "1-8"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "ME113",
+   "ad": "Computer Aided Engineering Drawing I",
+   "sinif": 1,
+   "kredi": "",
+   "saatler": [
+    "2-1",
+    "2-2",
+    "2-3",
+    "2-4"
+   ],
+   "lab": [],
+   "not": "A ve B şubeleri aynı saatte (farklı laboratuvar)."
+  },
+  {
+   "kod": "OHS101",
+   "ad": "Occupational Health and Safety I",
+   "sinif": 1,
+   "kredi": "(1-0)1",
+   "saatler": [
+    "3-8"
+   ],
+   "lab": [],
+   "not": "Çevrim içi."
+  },
+  {
+   "kod": "PHYS101",
+   "ad": "General Physics I",
+   "sinif": 1,
+   "kredi": "(4-0)4",
+   "saatler": [
+    "2-7",
+    "2-8",
+    "4-7",
+    "4-8"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "PHYS111",
+   "ad": "General Physics Lab I",
+   "sinif": 1,
+   "kredi": "(0-2)1",
+   "saatler": [
+    "3-3",
+    "3-4"
+   ],
+   "lab": [
+    "3-3",
+    "3-4"
+   ]
+  },
+  {
+   "kod": "ECON205",
+   "ad": "Principles of Economics",
+   "sinif": 2,
+   "kredi": "",
+   "saatler": [
+    "5-2",
+    "5-3",
+    "5-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "HIST201",
+   "ad": "Principles of Atatürk I",
+   "sinif": 2,
+   "kredi": "(2-0)0",
+   "saatler": [
+    "5-7",
+    "5-8"
+   ],
+   "lab": [],
+   "not": "Senato kararı: bu dersle aynı saatte başka bir ders alınamaz. Çevrim içi."
+  },
+  {
+   "kod": "MATH255",
+   "ad": "Differential Equations",
+   "sinif": 2,
+   "kredi": "(4-0)4",
+   "saatler": [
+    "2-5",
+    "2-6",
+    "4-5",
+    "4-6"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "ME207",
+   "ad": "Thermodynamics I",
+   "sinif": 2,
+   "kredi": "",
+   "saatler": [
+    "1-5",
+    "1-6",
+    "3-3",
+    "3-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "ME221",
+   "ad": "Statics",
+   "sinif": 2,
+   "kredi": "",
+   "saatler": [
+    "1-3",
+    "1-4",
+    "4-2"
+   ],
+   "lab": [],
+   "not": "A ve B şubeleri aynı saatte."
+  },
+  {
+   "kod": "ME251",
+   "ad": "Materials Science and Engineering II",
+   "sinif": 2,
+   "kredi": "",
+   "saatler": [
+    "2-7",
+    "2-8",
+    "4-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "TURK201",
+   "ad": "Turkish Language I",
+   "sinif": 2,
+   "kredi": "(2-0)0",
+   "saatler": [
+    "5-5",
+    "5-6"
+   ],
+   "lab": [],
+   "not": "Senato kararı: bu dersle aynı saatte başka bir ders alınamaz. Çevrim içi."
+  },
+  {
+   "kod": "ME301",
+   "ad": "Fluid Mechanics I",
+   "sinif": 3,
+   "kredi": "",
+   "saatler": [
+    "2-1",
+    "2-2",
+    "5-6",
+    "5-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "ME302",
+   "ad": "Fluid Mechanics II",
+   "sinif": 3,
+   "kredi": "",
+   "saatler": [
+    "2-7",
+    "2-8",
+    "5-3",
+    "5-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "ME311",
+   "ad": "Machine Elements I",
+   "sinif": 3,
+   "kredi": "",
+   "saatler": [
+    "4-7",
+    "4-8",
+    "5-8"
+   ],
+   "lab": [],
+   "not": "A ve B şubeleri aynı saatte."
+  },
+  {
+   "kod": "ME323",
+   "ad": "Manufacturing Processes",
+   "sinif": 3,
+   "kredi": "",
+   "saatler": [
+    "3-5",
+    "3-6",
+    "3-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "ME331",
+   "ad": "Theory of Machines I",
+   "sinif": 3,
+   "kredi": "",
+   "saatler": [
+    "1-7",
+    "1-8",
+    "3-8"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "ME340",
+   "ad": "Heat Transfer",
+   "sinif": 3,
+   "kredi": "",
+   "saatler": [
+    "2-5",
+    "2-6",
+    "4-5",
+    "4-6"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "ME343",
+   "ad": "Numerical Methods in Engineering",
+   "sinif": 3,
+   "kredi": "",
+   "saatler": [
+    "2-3",
+    "2-4",
+    "3-2"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "ME401",
+   "ad": "Engineering Economics and Design",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "1-1",
+    "3-1",
+    "4-1",
+    "4-2",
+    "4-3"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "ME409",
+   "ad": "Mechanical Engineering Laboratory",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "1-5",
+    "1-6",
+    "3-3",
+    "3-4"
+   ],
+   "lab": [
+    "1-5",
+    "1-6",
+    "3-3",
+    "3-4"
+   ]
+  },
+  {
+   "kod": "ME425",
+   "ad": "Heat Exchangers",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "1-2",
+    "1-3",
+    "1-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "ME427",
+   "ad": "Introduction to Renewable Energy Resources",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "3-6",
+    "3-7",
+    "3-8"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "ME428",
+   "ad": "Introduction to Theoretical Combustion",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "2-1",
+    "2-2",
+    "2-3"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "ME430",
+   "ad": "Tribology",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "4-5",
+    "4-6",
+    "4-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "ME433",
+   "ad": "Lean Manufacturing Techniques",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "2-2",
+    "2-3",
+    "2-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "ME450",
+   "ad": "Sustainable Hydrogen Production",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "2-5",
+    "2-6",
+    "2-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "ME460",
+   "ad": "Introduction to Robot Technology",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "1-2",
+    "1-3",
+    "1-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "ME461",
+   "ad": "Industrial Automation Systems",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "4-5",
+    "4-6",
+    "4-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "ME470",
+   "ad": "Introduction to Aerodynamics",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "3-5",
+    "3-6",
+    "3-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "ME486",
+   "ad": "Introduction to Advanced Manufacturing",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "2-5",
+    "2-6",
+    "2-7",
+    "2-8"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "ME499",
+   "ad": "Cooperative Education Course",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "5-1",
+    "5-2",
+    "5-3",
+    "5-4",
+    "5-5",
+    "5-6"
+   ],
+   "lab": []
+  }
+ ]
+}

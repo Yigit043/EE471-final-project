@@ -1,0 +1,487 @@
+{
+ "bolum": "Gıda Mühendisliği",
+ "donem": "2026-2027 Güz",
+ "dersler": [
+  {
+   "kod": "CHEM121",
+   "ad": "General Chemistry I",
+   "sinif": 1,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "3-2",
+    "3-3",
+    "3-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CHEM141",
+   "ad": "General Chemistry Lab I",
+   "sinif": 1,
+   "kredi": "(0-2)1",
+   "saatler": [
+    "1-1",
+    "1-2"
+   ],
+   "lab": [
+    "1-1",
+    "1-2"
+   ]
+  },
+  {
+   "kod": "ENG101",
+   "ad": "Development of Reading and Writing Skills I",
+   "sinif": 1,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "5-5",
+    "5-6",
+    "5-7"
+   ],
+   "lab": [],
+   "not": "İki şube aynı saatte."
+  },
+  {
+   "kod": "FE105",
+   "ad": "Gıda Mühendisliğine Giriş",
+   "sinif": 1,
+   "kredi": "(2-0)3",
+   "saatler": [
+    "4-5",
+    "4-6"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "MATH141",
+   "ad": "Basic Calculus I",
+   "sinif": 1,
+   "kredi": "(3-2)4",
+   "saatler": [
+    "3-5",
+    "3-6",
+    "3-7",
+    "5-3",
+    "5-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "MBG121",
+   "ad": "Biyoloji I",
+   "sinif": 1,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "2-1",
+    "2-2",
+    "4-2"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "OHS101",
+   "ad": "Occupational Health and Safety I",
+   "sinif": 1,
+   "kredi": "(1-0)1",
+   "saatler": [
+    "3-8"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "PHYS101",
+   "ad": "General Physics I",
+   "sinif": 1,
+   "kredi": "(4-0)4",
+   "saatler": [
+    "2-7",
+    "2-8",
+    "4-7",
+    "4-8"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "PHYS111",
+   "ad": "General Physics Lab I",
+   "sinif": 1,
+   "kredi": "(0-2)1",
+   "saatler": [
+    "1-5",
+    "1-6"
+   ],
+   "lab": [
+    "1-5",
+    "1-6"
+   ]
+  },
+  {
+   "kod": "CHEM201",
+   "ad": "Analitik Kimya I",
+   "sinif": 2,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "3-2",
+    "3-3",
+    "3-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CHEM221",
+   "ad": "Organic Chemistry",
+   "sinif": 2,
+   "kredi": "",
+   "saatler": [
+    "1-3",
+    "1-4",
+    "3-5",
+    "3-6"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "FE201",
+   "ad": "Mühendislikte Madde ve Enerji Denklikleri",
+   "sinif": 2,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "2-2",
+    "2-3",
+    "2-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "FE211",
+   "ad": "Mühendisler için Temel Programlama",
+   "sinif": 2,
+   "kredi": "(2-2)3",
+   "saatler": [
+    "1-5",
+    "1-6",
+    "4-2",
+    "4-3"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "FE213",
+   "ad": "Gıda Katkı Maddeleri",
+   "sinif": 2,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "5-2",
+    "5-3",
+    "5-4"
+   ],
+   "lab": [],
+   "not": "Seçmeli."
+  },
+  {
+   "kod": "HIST201",
+   "ad": "Principles of Atatürk I",
+   "sinif": 2,
+   "kredi": "(2-0)0",
+   "saatler": [
+    "5-7",
+    "5-8"
+   ],
+   "lab": [],
+   "not": "Senato kararı: bu dersle aynı saatte başka bir ders alınamaz."
+  },
+  {
+   "kod": "MATH255",
+   "ad": "Differential Equations",
+   "sinif": 2,
+   "kredi": "(4-0)4",
+   "saatler": [
+    "2-5",
+    "2-6",
+    "4-5",
+    "4-6"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "TURK201",
+   "ad": "Turkish Language I",
+   "sinif": 2,
+   "kredi": "(2-0)0",
+   "saatler": [
+    "5-5",
+    "5-6"
+   ],
+   "lab": [],
+   "not": "Senato kararı: bu dersle aynı saatte başka bir ders alınamaz."
+  },
+  {
+   "kod": "ENG301",
+   "ad": "Teknik Yazı ve İletişim",
+   "sinif": 3,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "1-5",
+    "1-6",
+    "1-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "FE301",
+   "ad": "Isı Aktarımı",
+   "sinif": 3,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "1-2",
+    "1-3",
+    "1-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "FE303",
+   "ad": "Termodinamik",
+   "sinif": 3,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "3-2",
+    "3-3",
+    "3-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "FE305",
+   "ad": "Gıda Kimyası",
+   "sinif": 3,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "4-5",
+    "4-6",
+    "4-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "FE311",
+   "ad": "Gıda Ambalajlamanın İlkeleri",
+   "sinif": 3,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "4-2",
+    "4-3",
+    "4-4"
+   ],
+   "lab": [],
+   "not": "Seçmeli."
+  },
+  {
+   "kod": "FE312",
+   "ad": "Endüstriyel Mikrobiyoloji Giriş",
+   "sinif": 3,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "2-5",
+    "2-6",
+    "2-7"
+   ],
+   "lab": [],
+   "not": "Seçmeli."
+  },
+  {
+   "kod": "FE321",
+   "ad": "Gıda Kimyası Laboratuvarı",
+   "sinif": 3,
+   "kredi": "(0-2)1",
+   "saatler": [
+    "5-2",
+    "5-3"
+   ],
+   "lab": [
+    "5-2",
+    "5-3"
+   ]
+  },
+  {
+   "kod": "FE323",
+   "ad": "Gıda Biliminde Uygulanabilir Beslenme",
+   "sinif": 3,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "3-5",
+    "3-6",
+    "3-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "FE327",
+   "ad": "Gıda İşleme Teknolojileri",
+   "sinif": 3,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "2-2",
+    "2-3",
+    "2-4"
+   ],
+   "lab": [],
+   "not": "Seçmeli."
+  },
+  {
+   "kod": "FE400",
+   "ad": "Staj",
+   "sinif": 4,
+   "kredi": "(0-0)0",
+   "saatler": [
+    "5-8"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "FE401",
+   "ad": "Gıda Güvenliği ve Kalite Sağlama İlkeleri",
+   "sinif": 4,
+   "kredi": "(3-2)4",
+   "saatler": [
+    "1-2",
+    "1-3",
+    "1-4",
+    "2-5",
+    "2-6"
+   ],
+   "lab": [
+    "2-5",
+    "2-6"
+   ]
+  },
+  {
+   "kod": "FE403",
+   "ad": "Gıda Proses Tasarımı",
+   "sinif": 4,
+   "kredi": "(2-4)4",
+   "saatler": [
+    "2-2",
+    "2-3",
+    "2-4",
+    "4-2",
+    "4-3",
+    "4-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "FE405",
+   "ad": "Mikrobiyolojik Kalite Kontrol",
+   "sinif": 4,
+   "kredi": "(2-2)3",
+   "saatler": [
+    "4-5",
+    "4-6",
+    "5-5",
+    "5-6"
+   ],
+   "lab": [
+    "5-5",
+    "5-6"
+   ],
+   "not": "Seçmeli."
+  },
+  {
+   "kod": "FE414",
+   "ad": "Proses Kontrolü",
+   "sinif": 4,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "5-2",
+    "5-3",
+    "5-4"
+   ],
+   "lab": [],
+   "not": "Seçmeli."
+  },
+  {
+   "kod": "FE419",
+   "ad": "Gıdalarda ve Beslenmede Enstrümantal Analiz",
+   "sinif": 4,
+   "kredi": "(2-2)3",
+   "saatler": [
+    "1-5",
+    "1-6",
+    "1-7",
+    "1-8"
+   ],
+   "lab": [
+    "1-7",
+    "1-8"
+   ]
+  },
+  {
+   "kod": "FE420",
+   "ad": "Mezuniyet Projesi",
+   "sinif": 4,
+   "kredi": "(0-6)3",
+   "saatler": [
+    "1-1",
+    "2-1",
+    "3-1",
+    "4-1",
+    "4-8",
+    "5-1"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "FE423",
+   "ad": "Biyoproses Mühendisliği ve Gıdalarda Reaksiyon Kinetiği",
+   "sinif": 4,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "3-5",
+    "3-6",
+    "3-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "FE425",
+   "ad": "Eğitim Planı Destekleyici Alan Dersi",
+   "sinif": 4,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "3-6",
+    "3-7",
+    "3-8"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "FE499",
+   "ad": "Ortak Eğitim Dersi",
+   "sinif": 4,
+   "kredi": "(0-6)3",
+   "saatler": [
+    "5-2",
+    "5-3",
+    "5-4",
+    "5-5",
+    "5-6",
+    "5-7"
+   ],
+   "lab": [],
+   "not": "Seçmeli."
+  },
+  {
+   "kod": "MAN211",
+   "ad": "Mühendisler için İletişim ve Yönetim Becerileri",
+   "sinif": 4,
+   "kredi": "(3-0)0",
+   "saatler": [
+    "3-5",
+    "3-6",
+    "3-7"
+   ],
+   "lab": []
+  }
+ ]
+}

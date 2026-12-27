@@ -1,0 +1,456 @@
+{
+ "bolum": "Bilgisayar Mühendisliği",
+ "donem": "2026-2027 Güz",
+ "dersler": [
+  {
+   "kod": "CENG111",
+   "ad": "Concepts in Computer Engineering",
+   "sinif": 1,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "5-5",
+    "5-6",
+    "5-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CENG113",
+   "ad": "Programming Basics",
+   "sinif": 1,
+   "kredi": "(3-2)4",
+   "saatler": [
+    "1-8",
+    "2-2",
+    "2-3",
+    "2-4",
+    "5-1",
+    "5-2",
+    "5-8"
+   ],
+   "lab": [
+    "1-8",
+    "5-1",
+    "5-2",
+    "5-8"
+   ],
+   "not": "Lab saatleri farklı şubelere ait olabilir; kendi şubeni seç."
+  },
+  {
+   "kod": "CENG115",
+   "ad": "Discrete Structures",
+   "sinif": 1,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "3-2",
+    "3-3",
+    "3-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "ENG101",
+   "ad": "Development of Reading and Writing Skills I",
+   "sinif": 1,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "1-2",
+    "1-3",
+    "1-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "MATH141",
+   "ad": "Calculus I",
+   "sinif": 1,
+   "kredi": "(3-2)4",
+   "saatler": [
+    "3-5",
+    "3-6",
+    "3-7",
+    "5-3",
+    "5-4"
+   ],
+   "lab": [],
+   "not": "Cuma 3-4 uygulama (recitation) saati."
+  },
+  {
+   "kod": "OHS101",
+   "ad": "Occupational Health and Safety I",
+   "sinif": 1,
+   "kredi": "(1-0)1",
+   "saatler": [
+    "3-8"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "PHYS101",
+   "ad": "General Physics I",
+   "sinif": 1,
+   "kredi": "(4-0)4",
+   "saatler": [
+    "2-7",
+    "2-8",
+    "4-7",
+    "4-8"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "PHYS111",
+   "ad": "General Physics I Lab",
+   "sinif": 1,
+   "kredi": "(0-2)1",
+   "saatler": [
+    "4-3",
+    "4-4"
+   ],
+   "lab": [
+    "4-3",
+    "4-4"
+   ]
+  },
+  {
+   "kod": "PHYS121",
+   "ad": "Fizik (PHYS121)",
+   "sinif": 1,
+   "kredi": "",
+   "saatler": [
+    "1-6",
+    "1-7",
+    "2-7",
+    "2-8"
+   ],
+   "lab": [
+    "2-7",
+    "2-8"
+   ]
+  },
+  {
+   "kod": "CENG211",
+   "ad": "Programming Fundamentals",
+   "sinif": 2,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "1-5",
+    "1-6",
+    "1-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CENG213",
+   "ad": "Theory of Computation",
+   "sinif": 2,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "4-2",
+    "4-3",
+    "4-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CENG215",
+   "ad": "Circuits and Electronics",
+   "sinif": 2,
+   "kredi": "(3-2)4",
+   "saatler": [
+    "1-1",
+    "1-2",
+    "1-3",
+    "1-4",
+    "2-2",
+    "2-3",
+    "2-4"
+   ],
+   "lab": [
+    "1-1",
+    "1-2",
+    "1-3",
+    "1-4"
+   ]
+  },
+  {
+   "kod": "HIST201",
+   "ad": "Principles of Atatürk I",
+   "sinif": 2,
+   "kredi": "(2-0)0",
+   "saatler": [
+    "5-7",
+    "5-8"
+   ],
+   "lab": [],
+   "not": "Senato kararı: bu dersle aynı saatte başka bir ders alınamaz."
+  },
+  {
+   "kod": "HIST203",
+   "ad": "History of Turkish Revolution I",
+   "sinif": 2,
+   "kredi": "(2-0)0",
+   "saatler": [
+    "5-5",
+    "5-6"
+   ],
+   "lab": [],
+   "not": "Senato kararı: bu dersle aynı saatte başka bir ders alınamaz."
+  },
+  {
+   "kod": "MATH255",
+   "ad": "Differential Equations",
+   "sinif": 2,
+   "kredi": "(4-0)4",
+   "saatler": [
+    "2-5",
+    "2-6",
+    "4-5",
+    "4-6"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "TURK201",
+   "ad": "Turkish Language I",
+   "sinif": 2,
+   "kredi": "(2-0)0",
+   "saatler": [
+    "5-5",
+    "5-6"
+   ],
+   "lab": [],
+   "not": "Senato kararı: bu dersle aynı saatte başka bir ders alınamaz."
+  },
+  {
+   "kod": "TURK203",
+   "ad": "Turkish for Foreigners I",
+   "sinif": 2,
+   "kredi": "(2-0)0",
+   "saatler": [
+    "5-2",
+    "5-3",
+    "5-7",
+    "5-8"
+   ],
+   "lab": [],
+   "not": "Programda iki ayrı saat grubu var (Cuma 2-3 ve 7-8); kendi şubeni seç."
+  },
+  {
+   "kod": "CENG311",
+   "ad": "Computer Architecture",
+   "sinif": 3,
+   "kredi": "(3-2)4",
+   "saatler": [
+    "3-8",
+    "4-2",
+    "4-3",
+    "4-4",
+    "4-5",
+    "4-6",
+    "4-8"
+   ],
+   "lab": [
+    "3-8",
+    "4-5",
+    "4-6",
+    "4-8"
+   ]
+  },
+  {
+   "kod": "CENG315",
+   "ad": "Information Management",
+   "sinif": 3,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "3-2",
+    "3-3",
+    "3-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CENG323",
+   "ad": "Project Management",
+   "sinif": 3,
+   "kredi": "",
+   "saatler": [
+    "3-5",
+    "3-6",
+    "3-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CENG383",
+   "ad": "Real-Time Systems",
+   "sinif": 3,
+   "kredi": "",
+   "saatler": [
+    "4-5",
+    "4-6",
+    "4-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CENG391",
+   "ad": "Introduction to Image Understanding",
+   "sinif": 3,
+   "kredi": "",
+   "saatler": [
+    "5-5",
+    "5-6",
+    "5-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CENG399",
+   "ad": "Concepts of Artificial Intelligence",
+   "sinif": 3,
+   "kredi": "",
+   "saatler": [
+    "3-5",
+    "3-6",
+    "3-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CENG411",
+   "ad": "Professional Issues in Computer Engineering",
+   "sinif": 4,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "3-2",
+    "3-3",
+    "3-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CENG415",
+   "ad": "Senior Design Project & Seminar I",
+   "sinif": 4,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "2-5",
+    "2-6",
+    "2-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CENG437",
+   "ad": "Software Quality Management",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "4-2",
+    "4-3",
+    "4-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CENG461",
+   "ad": "Artificial Intelligence",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "3-5",
+    "3-6",
+    "3-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CENG463",
+   "ad": "Introduction to Machine Learning",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "2-2",
+    "2-3",
+    "2-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CENG467",
+   "ad": "Natural Language Understanding and Generation",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "4-5",
+    "4-6",
+    "4-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CENG473",
+   "ad": "Security of Information and Communication Technologies",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "3-5",
+    "3-6",
+    "3-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CENG483",
+   "ad": "Behavioural Robotics",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "1-5",
+    "1-6",
+    "1-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CENG487",
+   "ad": "Introduction to Computer Graphics",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "4-5",
+    "4-6",
+    "4-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CENG491",
+   "ad": "Field Course",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "3-1",
+    "4-1",
+    "5-1"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CENG499",
+   "ad": "Cooperative Education (COOP)",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "1-1",
+    "2-1",
+    "3-1",
+    "4-1",
+    "5-2",
+    "5-3"
+   ],
+   "lab": []
+  }
+ ]
+}

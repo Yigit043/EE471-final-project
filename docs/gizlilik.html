@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gizlilik Politikası – Ders Asistanı</title><link rel="stylesheet" href="stil.css"></head>
+<body>
+<!-- TASLAK: [KÖŞELİ PARANTEZ] içindeki yerleri kendi bilgilerinle doldur.
+     Yayınlamadan önce bir hukukçuya göstermen iyi olur. -->
+<h1>Gizlilik Politikası ve KVKK Aydınlatma Metni</h1>
+<p class="tarih">Son güncelleme: [GG.AA.YYYY]</p>
+
+<p>Bu metin, <strong>Ders Asistanı</strong> mobil uygulamasının ("Uygulama") kişisel verileri nasıl işlediğini, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") madde 10 kapsamında açıklar. Uygulama İzmir Yüksek Teknoloji Enstitüsü'nün resmi uygulaması değildir; bir öğrenci tarafından bağımsız olarak geliştirilmiştir.</p>
+
+<h2>1. Veri sorumlusu</h2>
+<p>[AD SOYAD]<br>E-posta: <a href="mailto:[ILETISIM_EPOSTASI]">[ILETISIM_EPOSTASI]</a></p>
+
+<h2>2. Hangi verileri işliyoruz?</h2>
+<table>
+<tr><th>Veri</th><th>Nerede durur</th><th>Amaç</th></tr>
+<tr><td>Rastgele anonim kimlik (giriş yapmadan kullanırken)</td><td>Google Firebase Authentication</td><td>Ortak ödev/sınav takvimini okuyabilmek. Adın ya da e-postan alınmaz.</td></tr>
+<tr><td>Okul e-posta adresi, şifrenin şifrelenmiş hali, hesap kimliği (UID) — sadece ödev/sınav eklemek veya onaylamak istersen</td><td>Google Firebase Authentication</td><td>Ortak kayıtlara yalnızca gerçek öğrencilerin katkı yapmasını sağlamak</td></tr>
+<tr><td>Girdiğin ödev, sınav, etkinlik ve duyuru kayıtları; onay ve itirazların; kaydı girenin hesap kimliği</td><td>Google Cloud Firestore</td><td>Ortak takvimi oluşturmak, sahte kayıtları önlemek, kötüye kullanımı sınırlamak</td></tr>
+<tr><td>Programındaki ders kodları (yalnızca kodlar, saatler değil)</td><td>Google Cloud Firestore</td><td>Bir dersi uygulamada kaç kişinin aldığını saymak ve onay eşiğini buna göre belirlemek</td></tr>
+<tr><td>Bildirim aboneliği (cihaz bildirim anahtarı ve "ders_KOD" konuları)</td><td>Google Firebase Cloud Messaging</td><td>Derslerine yeni bir ödev/sınav eklendiğinde "gerçek mi?" sorusunu göndermek (yalnızca doğrulanmış hesaplar; ayarlardan kapatılabilir)</td></tr>
+<tr><td>Gönderdiğin ders programı linki/açıklaması</td><td>Google Cloud Firestore</td><td>Yeni bölümün ders listesini eklemek. Gönderenin kimliği gösterilmez.</td></tr>
+<tr><td>Bildirdiğin (şikâyet ettiğin) kayıtlar ve nedeni</td><td>Google Cloud Firestore</td><td>Uygunsuz içeriği incelemek ve kaldırmak</td></tr>
+<tr><td>Sahte kayıt sayacı ve hesap kısıtlaması</td><td>Google Cloud Firestore</td><td>Defalarca sahte kayıt giren hesapların yeni kayıt girmesini engellemek</td></tr>
+<tr><td>Ders saatlerin, not takibi, "sadece ben" diye eklediğin ödev/sınavlar, kişisel notlar, profil bilgileri (öğrenci no, giriş yılı, ders ilerlemesi), gizlenen kişiler, bildirim ayarları</td><td><strong>Telefonunda.</strong> Okul e-postanla giriş yaptıysan ayrıca hesabına bağlı, sadece senin erişebildiğin bir yedek (Firebase)</td><td>Uygulamanın sana özel özellikleri; yedek, telefon değiştirdiğinde verilerin kaybolmasın diye. Giriş yapmadan kullanırsan bu veriler sunucuya gönderilmez. Hesabını silince yedek de silinir.</td></tr>
+<tr><td>Uygulama bütünlüğü bilgisi (Google Play Integrity / Firebase App Check)</td><td>Google</td><td>Veritabanına yalnızca gerçek uygulamanın erişmesini sağlamak</td></tr>
+</table>
+<p>Diğer öğrenciler senin girdiğin kayıtları görür, ancak kaydı kimin girdiği (adın ya da e-postan) gösterilmez. Uygulamada reklam yoktur; veriler satılmaz, pazarlama için kullanılmaz.</p>
+
+<h2>3. Hukuki sebep</h2>
+<p>Verilerin, KVKK madde 5/2-c (hizmetin sunulması, yani bir sözleşmenin kurulması ve ifası için gerekli olması) ve 5/2-f (sahte içeriği ve kötüye kullanımı önlemek gibi meşru menfaat) kapsamında işlenir.</p>
+
+<h2>4. Yurt dışına aktarım</h2>
+<p>Uygulamanın sunucusu Google LLC'nin Firebase hizmetidir ve veriler Avrupa Birliği'ndeki ([FIRESTORE_BOLGESI, ör. europe-west1 Belçika]) veri merkezlerinde saklanır. Bu, KVKK madde 9 kapsamında yurt dışına aktarım sayılır. Kayıt olurken bu aktarıma açık rızanı ayrıca alıyoruz. Rızanı geri çekmek istersen hesabını silebilirsin.</p>
+
+<h2>5. Saklama süresi</h2>
+<ul>
+<li>Hesap bilgilerin, hesabını silene kadar saklanır.</li>
+<li>Ödev, sınav ve etkinlik kayıtları tarihlerinden sonra uygulamada gösterilmez. [Geçmiş kayıtlar X ay sonra sunucudan silinir.]</li>
+<li>Hesabını sildiğinde: hesabın, onayların, itirazların ve yalnızca senin girdiğin kayıtlar silinir. Başka öğrencilerin de onayladığı kayıtlar ortak takvimde kalır, ancak seninle olan bağlantısı (hesap kimliğin) kaldırılır.</li>
+<li>Bildirim (şikâyet) kayıtları inceleme bitince, en geç [6 ay] içinde silinir.</li>
+</ul>
+
+<h2>6. Verilerin aktarıldığı taraflar</h2>
+<p>Sadece barındırma hizmeti sağlayıcısı Google LLC (Firebase). Yasal bir zorunluluk olmadıkça başka kimseyle paylaşılmaz.</p>
+
+<h2>7. Haklarınız (KVKK madde 11)</h2>
+<p>Verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltilmesini ya da silinmesini isteme, aktarıldığı tarafları öğrenme, itiraz etme ve zarar halinde tazminat isteme hakların vardır. Başvurularını <a href="mailto:[ILETISIM_EPOSTASI]">[ILETISIM_EPOSTASI]</a> adresine okul e-postandan gönderebilirsin; en geç 30 gün içinde yanıtlanır. Hesap silme için <a href="hesap-silme.html">bu sayfaya</a> bak.</p>
+
+<h2>8. Güvenlik</h2>
+<p>Bağlantılar şifrelidir (HTTPS). Veritabanı kuralları, kullanıcıların yalnızca kendi oylarını değiştirmesine izin verir. Şifreler bize görünmez; Google tarafından saklanır.</p>
+
+<h2>9. Çocuklar</h2>
+<p>Uygulama üniversite öğrencileri içindir; 18 yaşından küçüklere yönelik değildir.</p>
+
+<h2>10. Değişiklikler</h2>
+<p>Bu metin değişirse güncel hali bu sayfada yayımlanır ve önemli değişiklikler uygulama içinde duyurulur.</p>
+</body></html>

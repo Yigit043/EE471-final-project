@@ -1,0 +1,523 @@
+{
+ "bolum": "Elektronik ve Haberleşme Mühendisliği",
+ "donem": "2026-2027",
+ "dersler": [
+  {
+   "kod": "CHEM121",
+   "ad": "General Chemistry I",
+   "sinif": 1,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "1-2",
+    "3-5",
+    "3-6"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CHEM141",
+   "ad": "General Chemistry Lab",
+   "sinif": 1,
+   "kredi": "(0-2)1",
+   "saatler": [
+    "1-3",
+    "1-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "EE101",
+   "ad": "Introduction to Electrical Engineering",
+   "sinif": 1,
+   "kredi": "(2-0)2",
+   "saatler": [
+    "3-3",
+    "3-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "EE103",
+   "ad": "Introduction to Programming",
+   "sinif": 1,
+   "kredi": "(3-2)4",
+   "saatler": [
+    "2-2",
+    "2-3",
+    "2-4",
+    "5-5",
+    "5-6"
+   ],
+   "lab": [
+    "5-5",
+    "5-6"
+   ]
+  },
+  {
+   "kod": "ENG101",
+   "ad": "Development of Reading and Writing Skills I",
+   "sinif": 1,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "4-4",
+    "4-5",
+    "4-6"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "MATH141",
+   "ad": "Basic Calculus I",
+   "sinif": 1,
+   "kredi": "(3-2)4",
+   "saatler": [
+    "1-5",
+    "1-6",
+    "1-7",
+    "5-3",
+    "5-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "OHS101",
+   "ad": "Occupational Health and Safety I",
+   "sinif": 1,
+   "kredi": "(1-0)1",
+   "saatler": [
+    "3-8"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "PHYS101",
+   "ad": "General Physics I",
+   "sinif": 1,
+   "kredi": "(4-0)4",
+   "saatler": [
+    "2-7",
+    "2-8",
+    "4-7",
+    "4-8"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "PHYS111",
+   "ad": "General Physics Lab II",
+   "sinif": 1,
+   "kredi": "(0-2)1",
+   "saatler": [
+    "2-5",
+    "2-6"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "EE201",
+   "ad": "Circuit Analysis I",
+   "sinif": 2,
+   "kredi": "(4-0)4",
+   "saatler": [
+    "1-7",
+    "1-8",
+    "3-3",
+    "3-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "EE203",
+   "ad": "Electrical Circuits Lab",
+   "sinif": 2,
+   "kredi": "(0-4)2",
+   "saatler": [
+    "2-1",
+    "2-2",
+    "2-3",
+    "2-4",
+    "3-5",
+    "3-6",
+    "3-7",
+    "3-8"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "EE221",
+   "ad": "Concepts of Modern Physics",
+   "sinif": 2,
+   "kredi": "(4-0)4",
+   "saatler": [
+    "1-5",
+    "1-6",
+    "4-7",
+    "4-8"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "HIST201",
+   "ad": "Principles of Atatürk I",
+   "sinif": 2,
+   "kredi": "(2-0)0",
+   "saatler": [
+    "5-7",
+    "5-8"
+   ],
+   "lab": [],
+   "uzaktan": true,
+   "not": "Senato kararı: bu dersle aynı saatte başka bir ders alınamaz."
+  },
+  {
+   "kod": "HIST203",
+   "ad": "History of Turkish Revolution I",
+   "sinif": 2,
+   "kredi": "(2-0)0",
+   "saatler": [
+    "5-5",
+    "5-6"
+   ],
+   "lab": [],
+   "uzaktan": true,
+   "not": "Senato kararı: bu dersle aynı saatte başka bir ders alınamaz."
+  },
+  {
+   "kod": "MATH241",
+   "ad": "Calculus III",
+   "sinif": 2,
+   "kredi": "(3-2)4",
+   "saatler": [
+    "1-1",
+    "1-2",
+    "4-2",
+    "4-3",
+    "4-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "MATH255",
+   "ad": "Differential Equations",
+   "sinif": 2,
+   "kredi": "(4-0)4",
+   "saatler": [
+    "2-5",
+    "2-6",
+    "4-5",
+    "4-6"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "TURK201",
+   "ad": "Turkish Language I",
+   "sinif": 2,
+   "kredi": "(2-0)0",
+   "saatler": [
+    "5-5",
+    "5-6"
+   ],
+   "lab": [],
+   "uzaktan": true,
+   "not": "Senato kararı: bu dersle aynı saatte başka bir ders alınamaz."
+  },
+  {
+   "kod": "TURK203",
+   "ad": "Turkish for Foreigners I",
+   "sinif": 2,
+   "kredi": "(2-0)0",
+   "saatler": [
+    "5-7",
+    "5-8"
+   ],
+   "lab": [],
+   "uzaktan": false
+  },
+  {
+   "kod": "EE313",
+   "ad": "Electronics II",
+   "sinif": 3,
+   "kredi": "(4-0)4",
+   "saatler": [
+    "2-1",
+    "2-2",
+    "4-5",
+    "4-6"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "EE315",
+   "ad": "Electronics Lab",
+   "sinif": 3,
+   "kredi": "(0-4)2",
+   "saatler": [
+    "1-5",
+    "1-6",
+    "1-7",
+    "1-8",
+    "2-5",
+    "2-6",
+    "2-7",
+    "2-8"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "EE323",
+   "ad": "Electromagnetic Theory II",
+   "sinif": 3,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "3-1",
+    "3-2",
+    "3-3"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "EE331",
+   "ad": "Signals and Systems",
+   "sinif": 3,
+   "kredi": "(3-2)4",
+   "saatler": [
+    "1-2",
+    "1-3",
+    "1-4",
+    "3-5",
+    "3-6"
+   ],
+   "lab": [
+    "1-2",
+    "1-3"
+   ]
+  },
+  {
+   "kod": "EE333",
+   "ad": "Fundamentals of Probability and Random Processes",
+   "sinif": 3,
+   "kredi": "(4-0)4",
+   "saatler": [
+    "2-3",
+    "2-4",
+    "4-3",
+    "4-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "EE412",
+   "ad": "Lightwave Communication",
+   "sinif": 4,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "1-5",
+    "1-6",
+    "1-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "EE425",
+   "ad": "Microwave Engineering",
+   "sinif": 4,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "4-5",
+    "4-6",
+    "4-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "EE431",
+   "ad": "Introduction to Image and Video Processing",
+   "sinif": 4,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "2-2",
+    "2-3",
+    "2-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "EE433",
+   "ad": "Introduction to Digital Signal Processing",
+   "sinif": 4,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "3-2",
+    "3-3",
+    "3-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "EE442",
+   "ad": "Computer Networks",
+   "sinif": 4,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "4-5",
+    "4-6",
+    "4-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "EE445",
+   "ad": "Supplementary Curricular Courses",
+   "sinif": 4,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "1-1",
+    "5-7",
+    "5-8"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "EE451",
+   "ad": "Communication Systems II",
+   "sinif": 4,
+   "kredi": "(3-2)4",
+   "saatler": [
+    "2-5",
+    "2-6",
+    "2-7",
+    "4-1",
+    "4-2"
+   ],
+   "lab": [
+    "2-6",
+    "2-7"
+   ]
+  },
+  {
+   "kod": "EE452",
+   "ad": "Digital Coding of Waveforms",
+   "sinif": 4,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "3-5",
+    "3-6",
+    "3-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "EE455",
+   "ad": "Introduction to Wireless Communications",
+   "sinif": 4,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "1-5",
+    "1-6",
+    "1-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "EE462",
+   "ad": "Optimal Control",
+   "sinif": 4,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "2-2",
+    "2-3",
+    "2-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "EE463",
+   "ad": "Introduction to Robotics",
+   "sinif": 4,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "3-2",
+    "3-3",
+    "3-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "EE470",
+   "ad": "Introduction To Software Engineering",
+   "sinif": 4,
+   "kredi": "(2-2)3",
+   "saatler": [
+    "1-3",
+    "1-4",
+    "4-3",
+    "4-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "EE471",
+   "ad": "General Concepts of Software Development Practices and Technologies",
+   "sinif": 4,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "1-5",
+    "1-6",
+    "1-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "EE473",
+   "ad": "Data Science for Engineering Applications",
+   "sinif": 4,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "3-5",
+    "3-6",
+    "3-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "EE474",
+   "ad": "Introduction to Satellite Communication Systems",
+   "sinif": 4,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "2-2",
+    "2-3",
+    "2-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "EE499",
+   "ad": "Cooperative Education Course",
+   "sinif": 4,
+   "kredi": "(0-6)3",
+   "saatler": [
+    "5-1",
+    "5-2",
+    "5-3",
+    "5-4",
+    "5-5",
+    "5-6"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "MTH454",
+   "ad": "Introduction to Automotive Electronics and Software Development",
+   "sinif": 4,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "5-2",
+    "5-3",
+    "5-4"
+   ],
+   "lab": []
+  }
+ ]
+}

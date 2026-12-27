@@ -1,0 +1,393 @@
+{
+ "bolum": "Moleküler Biyoloji ve Genetik",
+ "donem": "2026-2027 Güz",
+ "dersler": [
+  {
+   "kod": "CHEM101",
+   "ad": "General Chemistry I",
+   "sinif": 1,
+   "kredi": "",
+   "saatler": [
+    "2-3",
+    "2-4",
+    "4-5",
+    "4-6"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CHEM131",
+   "ad": "General Chemistry Laboratory I",
+   "sinif": 1,
+   "kredi": "(0-4)2",
+   "saatler": [
+    "5-5",
+    "5-6",
+    "5-7",
+    "5-8"
+   ],
+   "lab": [
+    "5-5",
+    "5-6",
+    "5-7",
+    "5-8"
+   ]
+  },
+  {
+   "kod": "ENG101",
+   "ad": "Development of Reading and Writing Skills I",
+   "sinif": 1,
+   "kredi": "",
+   "saatler": [
+    "2-1",
+    "2-2",
+    "2-6"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "MATH141",
+   "ad": "Basic Calculus I",
+   "sinif": 1,
+   "kredi": "",
+   "saatler": [
+    "3-2",
+    "3-3",
+    "3-4",
+    "5-3",
+    "5-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "MBG101",
+   "ad": "Biology I",
+   "sinif": 1,
+   "kredi": "(4-0)4",
+   "saatler": [
+    "1-1",
+    "1-2",
+    "4-1",
+    "4-2"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "MBG111",
+   "ad": "Biology Lab I",
+   "sinif": 1,
+   "kredi": "(0-4)2",
+   "saatler": [
+    "1-5",
+    "1-6",
+    "1-7",
+    "1-8"
+   ],
+   "lab": [
+    "1-5",
+    "1-6",
+    "1-7",
+    "1-8"
+   ]
+  },
+  {
+   "kod": "OHS101",
+   "ad": "Occupational Health and Safety I",
+   "sinif": 1,
+   "kredi": "(1-0)1",
+   "saatler": [
+    "3-8"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "PHYS101",
+   "ad": "General Physics I",
+   "sinif": 1,
+   "kredi": "",
+   "saatler": [
+    "2-7",
+    "2-8",
+    "4-7",
+    "4-8"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "PHYS111",
+   "ad": "General Physics Lab I",
+   "sinif": 1,
+   "kredi": "",
+   "saatler": [
+    "3-5",
+    "3-6"
+   ],
+   "lab": [
+    "3-5",
+    "3-6"
+   ]
+  },
+  {
+   "kod": "CHEM221",
+   "ad": "Organic Chemistry",
+   "sinif": 2,
+   "kredi": "",
+   "saatler": [
+    "1-5",
+    "1-6",
+    "4-3",
+    "4-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CHEM241",
+   "ad": "Organic Chemistry Laboratory",
+   "sinif": 2,
+   "kredi": "(0-4)2",
+   "saatler": [
+    "5-1",
+    "5-2",
+    "5-3",
+    "5-4"
+   ],
+   "lab": [
+    "5-1",
+    "5-2",
+    "5-3",
+    "5-4"
+   ]
+  },
+  {
+   "kod": "HIST201",
+   "ad": "Principles of Atatürk I",
+   "sinif": 2,
+   "kredi": "",
+   "saatler": [
+    "5-7",
+    "5-8"
+   ],
+   "lab": [],
+   "not": "Senato kararı: bu dersle aynı saatte başka bir ders alınamaz."
+  },
+  {
+   "kod": "MBG201",
+   "ad": "Cell Biology I",
+   "sinif": 2,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "3-2",
+    "3-3",
+    "3-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "MBG203",
+   "ad": "Genetics",
+   "sinif": 2,
+   "kredi": "(4-0)4",
+   "saatler": [
+    "2-1",
+    "2-2",
+    "2-3",
+    "2-4",
+    "2-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "MBG213",
+   "ad": "Genetics Lab",
+   "sinif": 2,
+   "kredi": "(0-4)2",
+   "saatler": [
+    "2-5",
+    "2-6",
+    "2-8"
+   ],
+   "lab": [
+    "2-5",
+    "2-6",
+    "2-8"
+   ]
+  },
+  {
+   "kod": "TURK201",
+   "ad": "Turkish Language I",
+   "sinif": 2,
+   "kredi": "",
+   "saatler": [
+    "5-5",
+    "5-6"
+   ],
+   "lab": [],
+   "not": "Senato kararı: bu dersle aynı saatte başka bir ders alınamaz."
+  },
+  {
+   "kod": "MBG301",
+   "ad": "Biochemistry I",
+   "sinif": 3,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "2-5",
+    "2-6",
+    "2-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "MBG303",
+   "ad": "Molecular Genetics of Prokaryotes",
+   "sinif": 3,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "3-5",
+    "3-6",
+    "3-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "MBG305",
+   "ad": "Applied Bioinformatics",
+   "sinif": 3,
+   "kredi": "",
+   "saatler": [
+    "2-1",
+    "2-2",
+    "2-3",
+    "2-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "MBG311",
+   "ad": "Biochemistry Lab",
+   "sinif": 3,
+   "kredi": "",
+   "saatler": [
+    "4-5",
+    "4-6",
+    "4-7",
+    "4-8"
+   ],
+   "lab": [
+    "4-5",
+    "4-6",
+    "4-7",
+    "4-8"
+   ]
+  },
+  {
+   "kod": "MBG324",
+   "ad": "Plant Molecular Biology and Genetics",
+   "sinif": 3,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "1-2",
+    "1-3",
+    "1-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "MBG325",
+   "ad": "Molecular Evolution and Population Genetics",
+   "sinif": 3,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "1-2",
+    "1-3",
+    "1-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "MBG328",
+   "ad": "Digital Cell",
+   "sinif": 3,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "3-2",
+    "3-3",
+    "3-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "MBG407",
+   "ad": "Signal Transduction",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "3-2",
+    "3-3",
+    "3-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "MBG411",
+   "ad": "Scientific Career Development",
+   "sinif": 4,
+   "kredi": "(2-0)2",
+   "saatler": [
+    "4-1",
+    "4-2"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "MBG421",
+   "ad": "Molecular Medicine",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "2-2",
+    "2-3",
+    "2-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "MBG428",
+   "ad": "Data Analysis with R Programming",
+   "sinif": 4,
+   "kredi": "(3-0)3",
+   "saatler": [
+    "1-5",
+    "1-6",
+    "1-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "MBG429",
+   "ad": "Principles of Nutrigenetics and Nutrigenomics",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "3-5",
+    "3-6",
+    "3-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "MBG498",
+   "ad": "Supplementary Curricular Courses",
+   "sinif": 4,
+   "kredi": "(0-6)3",
+   "saatler": [
+    "3-2",
+    "3-3",
+    "4-5",
+    "4-6",
+    "4-7",
+    "5-7"
+   ],
+   "lab": []
+  }
+ ]
+}

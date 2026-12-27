@@ -1,0 +1,454 @@
+{
+ "bolum": "Kimya Mühendisliği",
+ "donem": "2026-2027 Güz",
+ "dersler": [
+  {
+   "kod": "CHE101",
+   "ad": "Introduction to Chemical Engineering",
+   "sinif": 1,
+   "kredi": "",
+   "saatler": [
+    "2-3",
+    "2-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CHEM121",
+   "ad": "General Chemistry I",
+   "sinif": 1,
+   "kredi": "",
+   "saatler": [
+    "3-5",
+    "3-6",
+    "3-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CHEM141",
+   "ad": "General Chemistry I Lab",
+   "sinif": 1,
+   "kredi": "",
+   "saatler": [
+    "1-7",
+    "1-8"
+   ],
+   "lab": [
+    "1-7",
+    "1-8"
+   ]
+  },
+  {
+   "kod": "ENG101",
+   "ad": "Development of Reading and Writing Skills I",
+   "sinif": 1,
+   "kredi": "",
+   "saatler": [
+    "4-1",
+    "4-2",
+    "4-3"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "MATH141",
+   "ad": "Basic Calculus I",
+   "sinif": 1,
+   "kredi": "",
+   "saatler": [
+    "1-2",
+    "1-3",
+    "1-4",
+    "5-3",
+    "5-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "OHS101",
+   "ad": "Occupational Health and Safety I",
+   "sinif": 1,
+   "kredi": "",
+   "saatler": [
+    "3-8"
+   ],
+   "lab": [],
+   "uzaktan": true
+  },
+  {
+   "kod": "PHYS101",
+   "ad": "General Physics I",
+   "sinif": 1,
+   "kredi": "(4-0)4",
+   "saatler": [
+    "2-7",
+    "2-8",
+    "4-7",
+    "4-8"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "PHYS111",
+   "ad": "General Physics I Lab",
+   "sinif": 1,
+   "kredi": "",
+   "saatler": [
+    "3-1",
+    "3-2"
+   ],
+   "lab": [
+    "3-1",
+    "3-2"
+   ]
+  },
+  {
+   "kod": "CHE201",
+   "ad": "Material and Energy Balance in Engineering",
+   "sinif": 2,
+   "kredi": "",
+   "saatler": [
+    "4-1",
+    "4-2",
+    "4-3",
+    "4-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CHE211",
+   "ad": "Introduction to Polymer Science",
+   "sinif": 2,
+   "kredi": "",
+   "saatler": [
+    "1-2",
+    "1-3",
+    "1-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CHE219",
+   "ad": "Environmental Chemistry",
+   "sinif": 2,
+   "kredi": "",
+   "saatler": [
+    "3-5",
+    "3-6",
+    "3-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CHE220",
+   "ad": "Thermodynamics I",
+   "sinif": 2,
+   "kredi": "",
+   "saatler": [
+    "3-2",
+    "3-3",
+    "3-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CHE222",
+   "ad": "Fluid Mechanics",
+   "sinif": 2,
+   "kredi": "",
+   "saatler": [
+    "2-5",
+    "2-6",
+    "5-3",
+    "5-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CHE230",
+   "ad": "Potential Sources of Energy",
+   "sinif": 2,
+   "kredi": "",
+   "saatler": [
+    "3-5",
+    "3-6",
+    "3-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CHEM221",
+   "ad": "Organic Chemistry",
+   "sinif": 2,
+   "kredi": "",
+   "saatler": [
+    "2-2",
+    "2-3",
+    "3-2",
+    "3-3"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "ECON205",
+   "ad": "Principles of Economics",
+   "sinif": 2,
+   "kredi": "",
+   "saatler": [
+    "5-2",
+    "5-3",
+    "5-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "HIST201",
+   "ad": "Principles of Atatürk I",
+   "sinif": 2,
+   "kredi": "",
+   "saatler": [
+    "5-7",
+    "5-8"
+   ],
+   "lab": [],
+   "not": "Senato kararı: bu dersle aynı saatte başka bir ders alınamaz."
+  },
+  {
+   "kod": "MATH255",
+   "ad": "Differential Equations",
+   "sinif": 2,
+   "kredi": "",
+   "saatler": [
+    "2-5",
+    "2-6",
+    "4-5",
+    "4-6"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "MBG121",
+   "ad": "Biology I",
+   "sinif": 2,
+   "kredi": "",
+   "saatler": [
+    "1-5",
+    "1-6",
+    "2-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "TURK201",
+   "ad": "Turkish Language I",
+   "sinif": 2,
+   "kredi": "",
+   "saatler": [
+    "5-5",
+    "5-6"
+   ],
+   "lab": [],
+   "not": "Senato kararı: bu dersle aynı saatte başka bir ders alınamaz."
+  },
+  {
+   "kod": "TURK203",
+   "ad": "Turkish Language I for Foreigners",
+   "sinif": 2,
+   "kredi": "",
+   "saatler": [
+    "5-7",
+    "5-8"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CHE301",
+   "ad": "Technical Writing and Communication for Chemical Engineers",
+   "sinif": 3,
+   "kredi": "",
+   "saatler": [
+    "4-2",
+    "4-3",
+    "4-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CHE311",
+   "ad": "Heat and Mass Transfer",
+   "sinif": 3,
+   "kredi": "",
+   "saatler": [
+    "1-5",
+    "1-6",
+    "1-7",
+    "4-5",
+    "4-6"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CHE321",
+   "ad": "Thermodynamics II",
+   "sinif": 3,
+   "kredi": "",
+   "saatler": [
+    "2-2",
+    "2-3",
+    "2-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CHEM321",
+   "ad": "Physical Chemistry",
+   "sinif": 3,
+   "kredi": "",
+   "saatler": [
+    "1-2",
+    "1-3",
+    "1-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "MSE211",
+   "ad": "Materials Science and Engineering",
+   "sinif": 3,
+   "kredi": "",
+   "saatler": [
+    "3-5",
+    "3-6",
+    "3-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CHE402",
+   "ad": "Process Dynamics and Control",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "4-2",
+    "4-3",
+    "4-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CHE410",
+   "ad": "Chemical Engineering Lab II",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "1-1",
+    "1-2",
+    "1-3",
+    "1-4",
+    "2-5",
+    "2-6",
+    "2-7",
+    "2-8",
+    "5-5",
+    "5-6",
+    "5-7",
+    "5-8"
+   ],
+   "lab": [
+    "1-1",
+    "1-2",
+    "1-3",
+    "1-4",
+    "2-5",
+    "2-6",
+    "2-7",
+    "2-8",
+    "5-5",
+    "5-6",
+    "5-7",
+    "5-8"
+   ],
+   "not": "A, B, C grupları farklı saatlerde; kendi grubunu seç."
+  },
+  {
+   "kod": "CHE420",
+   "ad": "Engineering Economics and Design",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "1-5",
+    "1-6",
+    "1-7",
+    "4-5",
+    "4-6",
+    "4-7"
+   ],
+   "lab": [],
+   "not": "A, B, C grupları."
+  },
+  {
+   "kod": "CHE437",
+   "ad": "Ceramic Science and Technology",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "3-5",
+    "3-6",
+    "3-7"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CHE449",
+   "ad": "Membrane Process and Separation of Mixtures",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "2-2",
+    "2-3",
+    "2-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CHE458",
+   "ad": "Industrial Organization and Management",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "5-2",
+    "5-3",
+    "5-4"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CHE490",
+   "ad": "Supplementary Curricular Courses",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "2-1",
+    "3-1",
+    "4-1"
+   ],
+   "lab": []
+  },
+  {
+   "kod": "CHE499",
+   "ad": "Cooperative Education Course",
+   "sinif": 4,
+   "kredi": "",
+   "saatler": [
+    "5-1",
+    "5-2",
+    "5-5",
+    "5-6",
+    "5-7",
+    "5-8"
+   ],
+   "lab": []
+  }
+ ]
+}

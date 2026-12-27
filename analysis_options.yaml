@@ -1,0 +1,13 @@
+analyzer:
+  exclude:
+    - functions/**
+    - build/**
+    - android/**
+    - web/**
+    # Firebase paketleri henüz eklenmediği için bu dosyalar hata verir; demo bunları kullanmaz.
+    # KURULUM.md 3. adımda `flutter pub add ...` yapınca bu 5 satırı sil.
+    - lib/auth.dart
+    - lib/backend_firebase.dart
+    - lib/firebase_options.dart
+    - lib/main_firebase.dart
+    - lib/onay_bildirim_firebase.dart

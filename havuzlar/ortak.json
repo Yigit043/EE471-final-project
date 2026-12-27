@@ -1,0 +1,559 @@
+{
+ "bolum": "Ortak seçmeliler",
+ "donem": "2026-2027 Güz",
+ "dersler": [
+  {
+   "kod": "ART201",
+   "ad": "Drawing-Sketch",
+   "kredi": "(3-0)3",
+   "grup": "Teknik olmayan seçmeli (Genel Kültür)",
+   "subeler": [
+    {
+     "ad": "Şube 1",
+     "saatler": [
+      "5-2",
+      "5-3",
+      "5-4"
+     ]
+    },
+    {
+     "ad": "Şube 2",
+     "saatler": [
+      "5-5",
+      "5-6",
+      "5-7"
+     ]
+    }
+   ]
+  },
+  {
+   "kod": "ART210",
+   "ad": "Western Music and Aesthetics",
+   "kredi": "(3-0)3",
+   "grup": "Teknik olmayan seçmeli (Genel Kültür)",
+   "saatler": [
+    "1-5",
+    "1-6",
+    "1-7"
+   ]
+  },
+  {
+   "kod": "ART231",
+   "ad": "Introduction to Turkish Folk Dances",
+   "kredi": "(3-0)3",
+   "grup": "Teknik olmayan seçmeli (Genel Kültür)",
+   "subeler": [
+    {
+     "ad": "Şube 1",
+     "saatler": [
+      "1-2",
+      "1-3",
+      "1-4"
+     ]
+    },
+    {
+     "ad": "Şube 2",
+     "saatler": [
+      "1-5",
+      "1-6",
+      "1-7"
+     ]
+    }
+   ]
+  },
+  {
+   "kod": "ART232",
+   "ad": "Performing Turkish Folk Dances",
+   "kredi": "(3-0)3",
+   "grup": "Teknik olmayan seçmeli (Genel Kültür)",
+   "saatler": [
+    "3-2",
+    "3-3",
+    "3-4"
+   ]
+  },
+  {
+   "kod": "ART240",
+   "ad": "Painting Art, Concepts and Theories",
+   "kredi": "(3-0)3",
+   "grup": "Teknik olmayan seçmeli (Genel Kültür)",
+   "subeler": [
+    {
+     "ad": "Şube 1",
+     "saatler": [
+      "4-2",
+      "4-3",
+      "4-4"
+     ]
+    },
+    {
+     "ad": "Şube 2",
+     "saatler": [
+      "4-5",
+      "4-6",
+      "4-7"
+     ]
+    }
+   ]
+  },
+  {
+   "kod": "HUM203",
+   "ad": "Introduction to Social Anthropology",
+   "kredi": "(3-0)3",
+   "grup": "Teknik olmayan seçmeli (Genel Kültür)",
+   "subeler": [
+    {
+     "ad": "Şube 1",
+     "saatler": [
+      "1-2",
+      "1-3",
+      "1-4"
+     ]
+    },
+    {
+     "ad": "Şube 2",
+     "saatler": [
+      "1-5",
+      "1-6",
+      "1-7"
+     ]
+    }
+   ]
+  },
+  {
+   "kod": "HUM210",
+   "ad": "Development of Written Expressions in Turkish",
+   "kredi": "(3-0)3",
+   "grup": "Teknik olmayan seçmeli (Genel Kültür)",
+   "saatler": [
+    "4-5",
+    "4-6",
+    "4-7"
+   ]
+  },
+  {
+   "kod": "HUM213",
+   "ad": "Modern World History",
+   "kredi": "(3-0)3",
+   "grup": "Teknik olmayan seçmeli (Genel Kültür)",
+   "subeler": [
+    {
+     "ad": "Şube 1",
+     "saatler": [
+      "4-2",
+      "4-3",
+      "4-4"
+     ]
+    },
+    {
+     "ad": "Şube 2",
+     "saatler": [
+      "5-2",
+      "5-3",
+      "5-4"
+     ]
+    }
+   ]
+  },
+  {
+   "kod": "HUM215",
+   "ad": "Mythology",
+   "kredi": "(3-0)3",
+   "grup": "Teknik olmayan seçmeli (Genel Kültür)",
+   "subeler": [
+    {
+     "ad": "Şube 1",
+     "saatler": [
+      "5-2",
+      "5-3",
+      "5-4"
+     ]
+    },
+    {
+     "ad": "Şube 2",
+     "saatler": [
+      "5-5",
+      "5-6",
+      "5-7"
+     ]
+    }
+   ]
+  },
+  {
+   "kod": "HUM232",
+   "ad": "Visual Communication",
+   "kredi": "(3-0)3",
+   "grup": "Teknik olmayan seçmeli (Genel Kültür)",
+   "saatler": [
+    "4-5",
+    "4-6",
+    "4-7"
+   ]
+  },
+  {
+   "kod": "HUM251",
+   "ad": "Ottoman Turkish I",
+   "kredi": "(3-0)3",
+   "grup": "Teknik olmayan seçmeli (Genel Kültür)",
+   "saatler": [
+    "3-2",
+    "3-3",
+    "3-4"
+   ]
+  },
+  {
+   "kod": "HUM261",
+   "ad": "Global Sustainability",
+   "kredi": "(3-0)3",
+   "grup": "Teknik olmayan seçmeli (Genel Kültür)",
+   "not": "Teams kodu: 6s6u1qa",
+   "saatler": [
+    "1-2",
+    "1-3",
+    "1-4"
+   ]
+  },
+  {
+   "kod": "MAN216",
+   "ad": "Introduction to Marketing",
+   "kredi": "(3-0)3",
+   "grup": "Teknik olmayan seçmeli (Genel Kültür)",
+   "subeler": [
+    {
+     "ad": "Şube 1",
+     "saatler": [
+      "2-2",
+      "2-3",
+      "2-4"
+     ]
+    },
+    {
+     "ad": "Şube 2",
+     "saatler": [
+      "2-5",
+      "2-6",
+      "2-7"
+     ]
+    }
+   ]
+  },
+  {
+   "kod": "MAN217",
+   "ad": "Fundamentals of Management and Leadership",
+   "kredi": "(3-0)3",
+   "grup": "Teknik olmayan seçmeli (Genel Kültür)",
+   "saatler": [
+    "3-5",
+    "3-6",
+    "3-7"
+   ]
+  },
+  {
+   "kod": "MAN231",
+   "ad": "Patent, Trademark Intellectual Industrial Property Law",
+   "kredi": "(3-0)3",
+   "grup": "Teknik olmayan seçmeli (Genel Kültür)",
+   "saatler": [
+    "2-5",
+    "2-6",
+    "2-7"
+   ]
+  },
+  {
+   "kod": "SPRT201",
+   "ad": "Tennis I",
+   "kredi": "(3-0)3",
+   "grup": "Teknik olmayan seçmeli (Genel Kültür)",
+   "saatler": [
+    "3-5",
+    "3-6",
+    "3-7"
+   ]
+  },
+  {
+   "kod": "SPRT203",
+   "ad": "Badminton",
+   "kredi": "(3-0)3",
+   "grup": "Teknik olmayan seçmeli (Genel Kültür)",
+   "saatler": [
+    "1-5",
+    "1-6",
+    "1-7"
+   ]
+  },
+  {
+   "kod": "SPRT204",
+   "ad": "Basketball",
+   "kredi": "(3-0)3",
+   "grup": "Teknik olmayan seçmeli (Genel Kültür)",
+   "subeler": [
+    {
+     "ad": "Şube 1",
+     "saatler": [
+      "2-5",
+      "2-6",
+      "2-7"
+     ]
+    },
+    {
+     "ad": "Şube 2",
+     "saatler": [
+      "4-5",
+      "4-6",
+      "4-7"
+     ]
+    }
+   ]
+  },
+  {
+   "kod": "SPRT211",
+   "ad": "Surf Sports on the Water",
+   "kredi": "(3-0)3",
+   "grup": "Teknik olmayan seçmeli (Genel Kültür)",
+   "saatler": [
+    "5-5",
+    "5-6",
+    "5-7"
+   ]
+  },
+  {
+   "kod": "GER201",
+   "ad": "Temel Almanca I",
+   "kredi": "(3-0)3",
+   "grup": "Seçmeli yabancı dil (YDYO)",
+   "subeler": [
+    {
+     "ad": "Şube 1",
+     "saatler": [
+      "1-2",
+      "1-3",
+      "1-4"
+     ]
+    },
+    {
+     "ad": "Şube 2",
+     "saatler": [
+      "1-5",
+      "1-6",
+      "1-7"
+     ]
+    },
+    {
+     "ad": "Şube 3",
+     "saatler": [
+      "2-2",
+      "2-3",
+      "2-4"
+     ]
+    },
+    {
+     "ad": "Şube 4",
+     "saatler": [
+      "2-5",
+      "2-6",
+      "2-7"
+     ]
+    },
+    {
+     "ad": "Şube 5",
+     "saatler": [
+      "4-2",
+      "4-3",
+      "4-4"
+     ]
+    }
+   ]
+  },
+  {
+   "kod": "GER202",
+   "ad": "Temel Almanca II",
+   "kredi": "(3-0)3",
+   "grup": "Seçmeli yabancı dil (YDYO)",
+   "saatler": [
+    "5-2",
+    "5-3",
+    "5-4"
+   ]
+  },
+  {
+   "kod": "CHN201",
+   "ad": "Temel Çince I",
+   "kredi": "(3-0)3",
+   "grup": "Seçmeli yabancı dil (YDYO)",
+   "subeler": [
+    {
+     "ad": "Şube 1",
+     "saatler": [
+      "2-2",
+      "2-3",
+      "2-4"
+     ]
+    },
+    {
+     "ad": "Şube 2",
+     "saatler": [
+      "2-5",
+      "2-6",
+      "2-7"
+     ]
+    },
+    {
+     "ad": "Şube 3",
+     "saatler": [
+      "3-2",
+      "3-3",
+      "3-4"
+     ]
+    }
+   ]
+  },
+  {
+   "kod": "CHN202",
+   "ad": "Temel Çince II",
+   "kredi": "(3-0)3",
+   "grup": "Seçmeli yabancı dil (YDYO)",
+   "saatler": [
+    "3-5",
+    "3-6",
+    "3-7"
+   ]
+  },
+  {
+   "kod": "JAP201",
+   "ad": "Temel Japonca I",
+   "kredi": "(3-0)3",
+   "grup": "Seçmeli yabancı dil (YDYO)",
+   "subeler": [
+    {
+     "ad": "Şube 1",
+     "saatler": [
+      "1-5",
+      "1-6",
+      "1-7"
+     ]
+    },
+    {
+     "ad": "Şube 2",
+     "saatler": [
+      "4-2",
+      "4-3",
+      "4-4"
+     ]
+    }
+   ]
+  },
+  {
+   "kod": "JAP202",
+   "ad": "Temel Japonca II",
+   "kredi": "(3-0)3",
+   "grup": "Seçmeli yabancı dil (YDYO)",
+   "subeler": [
+    {
+     "ad": "Çarşamba şubesi",
+     "saatler": [
+      "3-2",
+      "3-3",
+      "3-4"
+     ]
+    },
+    {
+     "ad": "Perşembe şubesi",
+     "saatler": [
+      "4-5",
+      "4-6",
+      "4-7"
+     ]
+    }
+   ],
+   "not": "Programda iki şube de \"SEC 2\" yazıyor; kendi saatine göre seç."
+  },
+  {
+   "kod": "JAP203",
+   "ad": "Temel Japonca III",
+   "kredi": "(3-0)3",
+   "grup": "Seçmeli yabancı dil (YDYO)",
+   "subeler": [
+    {
+     "ad": "Şube 1",
+     "saatler": [
+      "2-5",
+      "2-6",
+      "2-7"
+     ]
+    },
+    {
+     "ad": "Şube 2",
+     "saatler": [
+      "3-5",
+      "3-6",
+      "3-7"
+     ]
+    }
+   ]
+  },
+  {
+   "kod": "SPAN201",
+   "ad": "Temel İspanyolca I",
+   "kredi": "(3-0)3",
+   "grup": "Seçmeli yabancı dil (YDYO)",
+   "subeler": [
+    {
+     "ad": "Şube 1",
+     "saatler": [
+      "1-2",
+      "1-3",
+      "1-4"
+     ]
+    },
+    {
+     "ad": "Şube 2",
+     "saatler": [
+      "2-2",
+      "2-3",
+      "2-4"
+     ]
+    },
+    {
+     "ad": "Şube 3",
+     "saatler": [
+      "3-2",
+      "3-3",
+      "3-4"
+     ]
+    },
+    {
+     "ad": "Şube 4",
+     "saatler": [
+      "3-5",
+      "3-6",
+      "3-7"
+     ]
+    }
+   ]
+  },
+  {
+   "kod": "SPAN202",
+   "ad": "Temel İspanyolca II",
+   "kredi": "(3-0)3",
+   "grup": "Seçmeli yabancı dil (YDYO)",
+   "subeler": [
+    {
+     "ad": "Şube 1",
+     "saatler": [
+      "2-5",
+      "2-6",
+      "2-7"
+     ]
+    },
+    {
+     "ad": "Şube 2",
+     "saatler": [
+      "4-2",
+      "4-3",
+      "4-4"
+     ]
+    }
+   ]
+  }
+ ]
+}
