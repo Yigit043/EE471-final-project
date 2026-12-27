@@ -1,0 +1,33 @@
+# Sunucu kurulumu: API + PostgreSQL. Çalıştırma: docker compose up -d --build
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ders_asistani
+      POSTGRES_USER: ders_asistani
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD .env dosyasinda olmali}
+    volumes:
+      - pgdata:/var/lib/postgresql/data   # container silinse de veri kalır
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ders_asistani"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      POSTGRES_DB: ders_asistani
+      POSTGRES_USER: ders_asistani
+      POSTGRES_HOST: db
+      DJANGO_DEBUG: "false"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

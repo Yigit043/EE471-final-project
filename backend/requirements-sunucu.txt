@@ -1,0 +1,4 @@
+# Sunucuda (Docker) ek olarak: PostgreSQL sürücüsü ve üretim web sunucusu
+-r requirements.txt
+psycopg[binary]>=3.2
+gunicorn

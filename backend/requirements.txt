@@ -1,0 +1,6 @@
+django>=6.1,<7
+djangorestframework>=3.16
+django-cors-headers>=4.4
+python-dotenv
+google-genai
+openpyxl
