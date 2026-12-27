@@ -3,6 +3,7 @@ import 'package:flutter/material.dart' hide Text;
 import 'ceviri.dart';
 import 'data.dart';
 import 'program.dart';
+import 'syllabus.dart';
 
 /// Derslerim'de bir derse dokununca açılan sayfa: ders bilgisi, saatler ve not takibi.
 class DersDetaySayfasi extends StatelessWidget {
@@ -24,7 +25,7 @@ class DersDetaySayfasi extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(kod)),
       body: ListenableBuilder(
-        listenable: Listenable.merge([secimler, notDefteri]),
+        listenable: Listenable.merge([secimler, notDefteri, syllabusDeposu]),
         builder: (context, _) {
           final kalemler = notDefteri.kalemler(kod);
           final saatler = secimler.saatler(kod);
@@ -77,6 +78,9 @@ class DersDetaySayfasi extends StatelessWidget {
                 ),
               ),
 
+              // ---- syllabus
+              const SizedBox(height: 8),
+              SyllabusKarti(kod: kod, ad: dersAdi(havuz, secimler, kod)),
               // ---- not takibi
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 20, 0, 8),

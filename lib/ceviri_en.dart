@@ -3,6 +3,88 @@
 
 /// Birebir metinler.
 const Map<String, String> kIngilizce = {
+  'Sunum':
+      'Presentation',
+  'Katılım':
+      'Participation',
+  'not takibinde karşılığı yok':
+      'not in grade tracking',
+  'PDF veya Excel syllabus yükle; konular haftalara, sınavlar takvime, ağırlıklar not takibine yerleşsin.':
+      'Upload a PDF or Excel syllabus: topics go into the weeks, exams into the calendar, weights into grade tracking.',
+  'Dönem dışındayız.':
+      'We are outside the term.',
+  'Bu hafta':
+      'This week',
+  'hafta':
+      'week',
+  'konu yazmıyor':
+      'no topic listed',
+  'Yeni syllabus yükle':
+      'Upload a new syllabus',
+  'Syllabus okunuyor…':
+      'Reading the syllabus…',
+  'Bu dersin syllabus dosyasını yükle (PDF veya Excel).':
+      'Upload this course syllabus (PDF or Excel).',
+  'Yapay zekâ dosyayı okur: konuları dönemin haftalarına, sınav ve teslimleri takvime, not ağırlıklarını not takibine yerleştirir. Hiçbir şey sen onaylamadan eklenmez.':
+      'AI reads the file: topics go into the term weeks, exams and deadlines into the calendar, grade weights into grade tracking. Nothing is added until you confirm.',
+  'Dosya seç':
+      'Choose file',
+  'Not ağırlıkları':
+      'Grade weights',
+  'Not takibine uygula':
+      'Apply to grade tracking',
+  'Ağırlıklar not takibine eklendi.':
+      'Weights added to grade tracking.',
+  'adet':
+      'items',
+  'Sınav ve teslimler':
+      'Exams and deadlines',
+  'Takvime ekle':
+      'Add to calendar',
+  'tarih yazmıyor, haftanın başı':
+      'no date given, start of the week',
+  'takvimde':
+      'in calendar',
+  'tarih takvimine eklendi.':
+      'dates added to your calendar.',
+  'Haftalık plan':
+      'Weekly plan',
+  'bu hafta':
+      'this week',
+  'Okuyan model':
+      'Read by',
+  'EE451 dersinde bu hafta hangi konu var?':
+      'Which topic is EE451 covering this week?',
+  'Kendime ekle':
+      'Add for me',
+  'Sınıfla paylaş':
+      'Share with class',
+  'Sadece sana eklendi.':
+      'Added just for you.',
+  'Dinlemeyi durdur':
+      'Stop listening',
+  'Sesle sor':
+      'Ask by voice',
+  'Dinliyorum…':
+      'Listening…',
+  'Mikrofon kullanılamıyor. İzin verdiğinden emin ol.':
+      'Microphone is not available. Make sure you allowed it.',
+  'Asistan':
+      'Assistant',
+  'Bir şey sor…':
+      'Ask something…',
+  'Düşünüyor…':
+      'Thinking…',
+  'Programın, ödevlerin ve notların hakkında sor.':
+      'Ask about your schedule, deadlines and grades.',
+  'Eklendi':
+      'Added',
+  'Vazgeçildi':
+      'Dismissed',
+  'Kayıt eklendi.':
+      'Entry added.',
+  'Çalışma takvime eklendi.':
+      'Study session added to your calendar.',
   'Ödev ve sınavları görmek için önce "Derslerim" sekmesinden derslerini seç.':
       'To see assignments and exams, first pick your courses in the "My courses" tab.',
   'Ekle':
