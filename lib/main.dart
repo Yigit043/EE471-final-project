@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'ceviri.dart';
 import 'backend.dart';
+import 'backend_django.dart';
 import 'bildirim.dart';
 import 'bolum.dart';
 import 'data.dart';
@@ -11,17 +12,29 @@ import 'yedek.dart';
 import 'hazirlik.dart';
 import 'dogrulama.dart';
 import 'giris.dart';
+import 'giris_django.dart';
 import 'home.dart';
 import 'mufredat.dart';
 import 'syllabus.dart';
 
 /// DEMO sürümü: internet ve Firebase gerekmez.
 /// Firebase'li sürüme geçmek için README'deki "Firebase sürümüne geçiş" bölümüne bak.
+const String kVeriKatmani = String.fromEnvironment('BACKEND', defaultValue: 'demo');
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final demo = DemoBackend();
-  await demo.baslat();
-  backend = demo;
+  // Veri katmanı: --dart-define=BACKEND=django ile Django sunucusu, verilmezse demo (cihaz belleği).
+  if (kVeriKatmani == 'django') {
+    final django = DjangoBackend();
+    await django.baslat();
+    backend = django;
+    girisSayfasiOlustur = () => DjangoGirisEkrani(backend: django);
+  } else {
+    final demo = DemoBackend();
+    await demo.baslat();
+    backend = demo;
+    girisSayfasiOlustur = () => DemoGirisEkrani(demo: demo);
+  }
   await havuzDeposu.baslat();
   final secimler = Secimler();
   await temaAyari.yukle();
@@ -37,8 +50,7 @@ Future<void> main() async {
   await engelListesi.yukle();
   await bildirimler.baslat();
   // Giriş sadece ortak kayıtlara katkı yaparken istenir.
-  girisSayfasiOlustur = () => DemoGirisEkrani(demo: demo);
-  runApp(DersAsistani(demo: demo, secimler: secimler));
+  runApp(DersAsistani(secimler: secimler));
   // Okul e-postasıyla giriş yapmışsa veriler hesaba yedeklenir (yedek.dart).
   WidgetsBinding.instance.addPostFrameCallback((_) => yedeklemeyiBaslat(secimler));
   havuzDeposu.uzaktanGuncelle(); // arka planda; yeni havuz gelirse ekran kendini yeniler
@@ -47,11 +59,9 @@ Future<void> main() async {
 class DersAsistani extends StatelessWidget {
   const DersAsistani({
     super.key,
-    required this.demo,
     required this.secimler,
   });
 
-  final DemoBackend demo;
   final Secimler secimler;
 
   @override
@@ -65,7 +75,7 @@ class DersAsistani extends StatelessWidget {
   Widget _uygulama() {
     return MaterialApp(
       navigatorKey: navigatorKey,
-      title: 'Ders Asistanı (demo)',
+      title: backend.demoModu ? 'Ders Asistanı (demo)' : 'Ders Asistanı',
       debugShowCheckedModeBanner: false,
       // Her bölümün kendi rengi var (Bolum.renk).
       theme: ThemeData(
@@ -85,11 +95,9 @@ class DersAsistani extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      builder: (context, child) => Banner(
-        message: 'DEMO',
-        location: BannerLocation.topEnd,
-        child: child!,
-      ),
+      builder: (context, child) => backend.demoModu
+          ? Banner(message: 'DEMO', location: BannerLocation.topEnd, child: child!)
+          : child!,
       // Giriş ekranı yok: bölüm seçilmemişse bölüm seçme, aksi halde ana ekran.
       home: ListenableBuilder(
         listenable: Listenable.merge([bolumAyari, havuzDeposu]),

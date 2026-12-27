@@ -3,6 +3,24 @@
 
 /// Birebir metinler.
 const Map<String, String> kIngilizce = {
+  'E-postanı kontrol et':
+      'Check your email',
+  'adresine 6 haneli bir kod gönderdik. Kod 15 dakika geçerli.':
+      'we sent a 6-digit code to this address. The code is valid for 15 minutes.',
+  'Kod birkaç dakika içinde gelmezse Gereksiz/Spam klasörüne bak.':
+      'If the code does not arrive in a few minutes, check your spam folder.',
+  'Doğrula':
+      'Verify',
+  'Kodu tekrar gönder':
+      'Resend code',
+  'Geri dön':
+      'Go back',
+  'Kod 6 haneli olmalı.':
+      'The code must have 6 digits.',
+  'Yeni kod gönderildi.':
+      'A new code was sent.',
+  'Kullanım koşullarını ve gizlilik politikasını okudum, kabul ediyorum.':
+      'I have read and accept the terms of use and the privacy policy.',
   'Sunum':
       'Presentation',
   'Katılım':
