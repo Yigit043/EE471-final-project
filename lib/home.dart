@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart' hide Text;
 
 import 'ceviri.dart';
+import 'asistan.dart';
 import 'assignments.dart';
 import 'backend.dart';
 import 'bildirim.dart';
@@ -155,6 +156,10 @@ class _AnaEkranState extends State<AnaEkran> {
     'Derslerim',
   ];
 
+  void _asistaniAc() => Navigator.of(context).push(MaterialPageRoute<void>(
+        builder: (_) => AsistanSayfasi(havuz: widget.havuz, secimler: widget.secimler),
+      ));
+
   @override
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
@@ -174,6 +179,11 @@ class _AnaEkranState extends State<AnaEkran> {
           ],
         ),
         actions: [
+          IconButton(
+            tooltip: cevir('Asistan'),
+            icon: const Icon(Icons.auto_awesome),
+            onPressed: _asistaniAc,
+          ),
           const TemaAnahtari(),
           IconButton(
             tooltip: cevir('Profil'),
@@ -205,6 +215,15 @@ class _AnaEkranState extends State<AnaEkran> {
           ),
         ],
       ),
+      // Ödev ve Duyuru sekmelerinin kendi "ekle" düğmesi var; orada asistan üst çubukta.
+      floatingActionButton: (_sekme == 2 || _sekme == 3)
+          ? null
+          : FloatingActionButton.extended(
+              heroTag: 'asistan',
+              onPressed: _asistaniAc,
+              icon: const Icon(Icons.auto_awesome),
+              label: const Text('Asistan'),
+            ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _sekme,
         onDestinationSelected: (i) => setState(() => _sekme = i),

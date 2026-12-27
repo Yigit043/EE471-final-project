@@ -13,6 +13,7 @@ import 'dogrulama.dart';
 import 'giris.dart';
 import 'home.dart';
 import 'mufredat.dart';
+import 'syllabus.dart';
 
 /// DEMO sürümü: internet ve Firebase gerekmez.
 /// Firebase'li sürüme geçmek için README'deki "Firebase sürümüne geçiş" bölümüne bak.
@@ -30,6 +31,7 @@ Future<void> main() async {
   await programAlaniniGuncelle(secimler);
   bolumAyari.addListener(() => programAlaniniGuncelle(secimler));
   await notDefteri.yukle();
+  await syllabusDeposu.yukle();
   await profil.yukle();
   await kisiselNotlar.yukle();
   await engelListesi.yukle();
