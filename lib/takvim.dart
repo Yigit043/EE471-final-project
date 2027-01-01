@@ -4,6 +4,7 @@ import 'ceviri.dart';
 import 'assignments.dart';
 import 'backend.dart';
 import 'data.dart';
+import 'gun.dart';
 import 'home.dart';
 
 /// Akademik takvim: haftalık ders programından ayrı, sınav / ödev / etkinlik
@@ -69,6 +70,16 @@ class _TakvimSekmesiState extends State<TakvimSekmesi> {
 
   void _ayDegistir(int fark) => setState(() => _ay = DateTime(_ay.year, _ay.month + fark));
 
+  List<Kayit> _paylasilan = const [];
+
+  void _gunuAc(DateTime tarih) {
+    setState(() => _secili = tarih);
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => GunSayfasi(
+          havuz: widget.havuz, secimler: widget.secimler, tarih: tarih, paylasilan: _paylasilan),
+    ));
+  }
+
   void _bugune() => setState(() {
         final simdi = DateTime.now();
         _ay = DateTime(simdi.year, simdi.month);
@@ -88,6 +99,7 @@ class _TakvimSekmesiState extends State<TakvimSekmesi> {
     return StreamBuilder<List<Kayit>>(
       stream: _akisiAl(),
       builder: (context, snap) {
+        _paylasilan = snap.data ?? const [];
         final kayitlar = [
           ...engelListesi.suz(snap.data ?? const <Kayit>[]),
           ...kisiselNotlar.gosterilecekler(widget.secimler.dersKodlari),
@@ -155,7 +167,6 @@ class _TakvimSekmesiState extends State<TakvimSekmesi> {
 
   List<Widget> _ayGorunumu(ThemeData tema, List<Kayit> kayitlar) {
     final gunler = _gunlereDagit(kayitlar);
-    final seciliKayitlar = gunler[_secili] ?? const <Kayit>[];
     return [
       Row(
         children: [
@@ -197,20 +208,9 @@ class _TakvimSekmesiState extends State<TakvimSekmesi> {
       const SizedBox(height: 4),
       Text('Dolu renk: kesinleşti · Çerçeveli: onay bekliyor · Yeşil: kişisel notun',
           textAlign: TextAlign.center, style: tema.textTheme.labelSmall),
-      const Divider(height: 28),
-      Text(
-        '${_secili.day} ${kAyAdlari[_secili.month]} ${kGunAdlari[_secili.weekday]}',
-        style: tema.textTheme.titleMedium,
-      ),
-      const SizedBox(height: 8),
-      if (seciliKayitlar.isEmpty)
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 16),
-          child: Text('Bu gün için kayıt yok.', style: tema.textTheme.bodyMedium),
-        )
-      else
-        for (final k in seciliKayitlar)
-          KayitKarti(kayit: k, havuz: widget.havuz, secimler: widget.secimler),
+      const SizedBox(height: 4),
+      Text('Ayrıntıları görmek için bir güne dokun.',
+          textAlign: TextAlign.center, style: tema.textTheme.labelSmall),
     ];
   }
 
@@ -252,7 +252,7 @@ class _TakvimSekmesiState extends State<TakvimSekmesi> {
 
     return InkWell(
       borderRadius: BorderRadius.circular(8),
-      onTap: () => setState(() => _secili = tarih),
+      onTap: () => _gunuAc(tarih),
       child: Container(
         constraints: const BoxConstraints(minHeight: 74),
         margin: const EdgeInsets.all(1.5),

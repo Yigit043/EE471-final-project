@@ -30,5 +30,6 @@ urlpatterns = [
     # yapay zekâ
     path("api/saglik", asistan.saglik),
     path("api/asistan", asistan.asistan),
+    path("api/koc", asistan.calisma_kocu),
     path("api/syllabus", asistan.syllabus),
 ]

@@ -20,7 +20,7 @@ MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 _client = None
 
 GUNLER = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
-GUN_BASI, GUN_SONU = "08:45", "18:00"
+GUN_BASI, GUN_SONU = "08:45", "23:00"  # akşam saatleri de çalışma için önerilebilir
 DONEM_BASLANGIC = date(2026, 9, 28)  # güz dönemi 1. haftanın pazartesisi
 HAFTA_SAYISI = 17                     # 22 Ocak 2027'de biter
 
@@ -37,6 +37,8 @@ Kurallar:
 - Dersin konuları, 'bu hafta ne işleniyor', 'vize hangi konuları kapsıyor' gibi sorularda ders_konulari aracını kullan.
   Dönem 28 Eylül 2026'da başladı, 17 hafta sürüyor ve 22 Ocak 2027'de bitiyor.
 - Çalışma zamanı önerirken teslim tarihini, bos_saatleri_bul sonucunu ve diğer teslimleri dikkate al.
+  Sadece ders aralarını değil akşam saatlerini de düşün: dersli günlerde akşam (ör. 18:00-20:00) çoğu zaman
+  daha uygundur. Belirli bir gün, başlangıç ve bitiş saati söyle (ör. 'bu akşam 18:00-20:00').
 - kayit_oner ve calisma_oner araçları kayıt yapmaz, sadece öneri hazırlar. Öğrenci öneriyi
   ekrandaki düğmelerle onaylar: ödev/sınav için 'Kendime ekle' (sadece kendi telefonunda) veya
   'Sınıfla paylaş' (sınıf arkadaşları onaylar, öğrenci doğrulaması gerekir). Sohbette ayrıca onay sorma: önerini kısaca söyle,
@@ -131,7 +133,7 @@ class Araclar:
             return s.program
 
         def bos_saatleri_bul(tarih: str) -> dict:
-            """Verilen tarihte ders dışında kalan boş saat aralıklarını verir (08:45–18:00 arası).
+            """Verilen tarihte ders dışında kalan boş saat aralıklarını verir (08:45–23:00 arası, akşam dahil). Tarih bugünse geçmiş saatler verilmez.
 
             Args:
                 tarih: YYYY-AA-GG biçiminde tarih.
@@ -147,6 +149,11 @@ class Araclar:
                            if o["tip"] == "plan" and o["tarih"] == tarih)
             dolu.sort()
             bos, imlec = [], GUN_BASI
+            simdi = datetime.now()
+            if gun_tarih < simdi.date():
+                return {"hata": "Bu tarih geçmişte."}
+            if gun_tarih == simdi.date():
+                imlec = max(imlec, simdi.strftime("%H:%M"))
             for bas, bit in dolu:
                 if bas > imlec:
                     bos.append({"baslangic": imlec, "bitis": bas})
@@ -261,7 +268,11 @@ class Araclar:
             sy = s.syllabus.get(kod)
             if not sy:
                 return {"hata": f"{kod} için syllabus yüklenmemiş. Ders sayfasından 'Syllabus' ile yüklenebilir."}
-            haftalar = sy.get("haftalar", [])
+            haftalar = sy.get("haftalar") or []
+            if not haftalar and sy.get("basliklar"):
+                return {"konu_basliklari": sy["basliklar"], "agirliklar": sy.get("agirliklar"),
+                        "onemli_tarihler": sy.get("tarihler"),
+                        "not": "Syllabus konuları haftalara bölmemiş; hangi haftada olduğu bilinmiyor, tahmin etme."}
             fark = (date.today() - DONEM_BASLANGIC).days
             bu_hafta = fark // 7 + 1 if 0 <= fark < HAFTA_SAYISI * 7 else None  # hafta sonu da o haftaya sayılır
             if hafta:

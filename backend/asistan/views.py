@@ -1,6 +1,7 @@
 """Yapay zekâ uç noktaları (Gemini). Anahtar sadece sunucuda, .env dosyasında durur.
 
 POST /api/asistan   {mesaj, gecmis, veri}  -> {cevap, oneriler, araclar, model, sure}
+POST /api/koc       {mesaj, veri, sohbet, durumlar, ...} -> koçun cevabı ve gün gün plan
 POST /api/syllabus  multipart: dosya, ders_kodu, ders_adi -> hafta hafta konular, tarihler, ağırlıklar
 
 Asistan hesap istemez: öğrencinin kişisel verisi her istekte telefondan gelir, sunucuda saklanmaz.
@@ -12,7 +13,7 @@ from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle
 
-from . import syllabus_okuyucu
+from . import koc, syllabus_okuyucu
 from .cekirdek import MODEL, YogunHata, cevapla
 
 YOGUN = "Asistan şu an çok yoğun. Birkaç saniye sonra tekrar dener misin?"
@@ -52,14 +53,16 @@ def asistan(request):
 @parser_classes([MultiPartParser, FormParser, JSONParser])
 @throttle_classes([AsistanKisitlamasi])
 def syllabus(request):
-    dosya = request.FILES.get("dosya")
+    dosyalar = request.FILES.getlist("dosya")
     kod = (request.data.get("ders_kodu") or "").strip()
-    if dosya is None or not kod:
+    if not dosyalar or not kod:
         return Response({"hata": "dosya ve ders_kodu gerekli"}, status=status.HTTP_400_BAD_REQUEST)
-    if dosya.size > 10 * 1024 * 1024:
-        return Response({"hata": "Dosya en fazla 10 MB olabilir."}, status=status.HTTP_400_BAD_REQUEST)
+    if len(dosyalar) > 5:
+        return Response({"hata": "En fazla 5 fotoğraf yüklenebilir."}, status=status.HTTP_400_BAD_REQUEST)
+    if sum(d.size for d in dosyalar) > 14 * 1024 * 1024:  # Gemini isteği 20 MB'ı geçemez
+        return Response({"hata": "Dosyalar toplam en fazla 14 MB olabilir."}, status=status.HTTP_400_BAD_REQUEST)
     try:
-        sonuc = syllabus_okuyucu.oku(dosya.name or "", dosya.read(), kod, request.data.get("ders_adi", ""))
+        sonuc = syllabus_okuyucu.oku([(d.name or "", d.read()) for d in dosyalar], kod, request.data.get("ders_adi", ""))
     except ValueError as hata:
         return Response({"hata": str(hata)}, status=status.HTTP_400_BAD_REQUEST)
     except YogunHata:
@@ -67,5 +70,33 @@ def syllabus(request):
     except Exception as hata:  # noqa: BLE001
         print("Syllabus hatası:", hata)
         return Response({"hata": str(hata)}, status=status.HTTP_502_BAD_GATEWAY)
-    print(f"Syllabus: {kod} · {len(sonuc['haftalar'])} hafta · {len(sonuc['tarihler'])} tarih · {sonuc['model']} · {sonuc['sure']} sn")
+    print(f"Syllabus: {kod} · {len(sonuc['haftalar'])} hafta · {len(sonuc['basliklar'])} başlık · {len(sonuc['tarihler'])} tarih · {sonuc['model']} · {sonuc['sure']} sn")
+    return Response(sonuc)
+
+
+@api_view(["POST"])
+@throttle_classes([AsistanKisitlamasi])
+def calisma_kocu(request):
+    d = request.data
+    mesaj = (d.get("mesaj") or "").strip()
+    veri = d.get("veri") or {}
+    if len(mesaj) > 1000:
+        return Response({"hata": "mesaj çok uzun"}, status=status.HTTP_400_BAD_REQUEST)
+    if not veri.get("dersler"):
+        return Response({"hata": "Önce derslerini seçmelisin."}, status=status.HTTP_400_BAD_REQUEST)
+    try:
+        sonuc = koc.planla_yedekli(
+            veri=veri, mesaj=mesaj, sohbet=d.get("sohbet") or [], tercihler=d.get("tercihler") or [],
+            durumlar=d.get("durumlar") or {}, onceki=d.get("onceki") or [],
+            yapilanlar=d.get("yapilanlar") or [], dil=d.get("dil") or "tr")
+    except YogunHata:
+        return Response({"hata": YOGUN}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
+    except Exception as hata:  # noqa: BLE001
+        print("Koç hatası:", hata)
+        return Response({"hata": "Plan hazırlanamadı. Tekrar dener misin?"}, status=status.HTTP_502_BAD_GATEWAY)
+    k = sonuc["kontrol"]
+    print(f"Koç: {len(sonuc['gunler']) or 'plan yok, sohbet'}{' günlük plan' if sonuc['gunler'] else ''} · ilk denemede {len(k['ilk_hatalar'])} hata · "
+          f"{k['duzeltme']} düzeltme · {k['atilan']} atılan · {sonuc['model']} · {sonuc['sure']} sn")
+    for h in k["ilk_hatalar"]:
+        print("   ✗", h)
     return Response(sonuc)

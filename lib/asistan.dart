@@ -6,20 +6,17 @@ import 'package:flutter/material.dart' as m show Text;
 import 'package:http/http.dart' as http;
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 
+import 'asistan_verisi.dart';
 import 'backend.dart';
+import 'calisma_kocu.dart';
 import 'ceviri.dart';
 import 'data.dart';
 import 'dogrulama.dart';
-import 'syllabus.dart';
 
 /// Asistan sunucusunun adresi. Chrome'da çalışırken bilgisayardaki sunucu.
 /// Telefonda denemek için: flutter run --dart-define=ASISTAN_ADRESI=http://<bilgisayar-ip>:8000
 const String kAsistanAdresi =
     String.fromEnvironment('ASISTAN_ADRESI', defaultValue: 'http://localhost:8000');
-
-const List<String> _gunAdlari = [
-  'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'
-];
 
 const List<String> _ornekSorular = [
   'Bu hafta neyim var?',
@@ -125,84 +122,6 @@ class _AsistanSayfasiState extends State<AsistanSayfasi> {
     super.dispose();
   }
 
-  // ------------------------------------------------------------ veri
-
-  /// Soruya gereken veriyi toplar. İsim ve e-posta gönderilmez.
-  Future<Map<String, dynamic>> _veriTopla() async {
-    final secimler = widget.secimler;
-    final kodlar = secimler.dersKodlari;
-
-    final program = <Map<String, String>>[];
-    for (final kod in kodlar) {
-      for (final h in secimler.saatler(kod)) {
-        final p = h.split('-');
-        if (p.length != 2) continue;
-        final gun = int.tryParse(p[0]);
-        final no = int.tryParse(p[1]);
-        if (gun == null || no == null || gun < 1 || gun > 7) continue;
-        if (!kDilimler.any((d) => d.no == no)) continue;
-        final d = dilim(no);
-        program.add({'gun': _gunAdlari[gun - 1], 'baslangic': d.bas, 'bitis': d.bit, 'ders': kod});
-      }
-    }
-    program.sort((a, b) => _gunAdlari.indexOf(a['gun']!) != _gunAdlari.indexOf(b['gun']!)
-        ? _gunAdlari.indexOf(a['gun']!).compareTo(_gunAdlari.indexOf(b['gun']!))
-        : a['baslangic']!.compareTo(b['baslangic']!));
-
-    var paylasilan = <Kayit>[];
-    try {
-      paylasilan = await backend.izle(kodlar).first.timeout(const Duration(seconds: 3));
-    } catch (_) {}
-    final kayitlar = <Map<String, String>>[
-      for (final k in [...engelListesi.suz(paylasilan), ...kisiselNotlar.gosterilecekler(kodlar)])
-        if (k.durum != KayitDurumu.gizli && k.tur != KayitTuru.duyuru)
-          {
-            'ders': k.dersKodu,
-            'tur': k.tur.name,
-            'baslik': k.baslik,
-            'teslim': k.tarih.toIso8601String().substring(0, 16),
-            'durum': k.ozel || k.tur == KayitTuru.kisisel
-                ? 'kişisel'
-                : (k.durum == KayitDurumu.kesin ? 'resmi' : 'onay bekliyor'),
-          },
-    ];
-
-    final notlar = <String, List<Map<String, dynamic>>>{};
-    for (final kod in kodlar) {
-      final kalemler = notDefteri.kalemler(kod);
-      if (kalemler.isEmpty) continue;
-      notlar[kod] = [
-        for (final k in kalemler)
-          {
-            'ad': k.ad,
-            'agirlik': _kalemAgirligi(kod, k.tur, kalemler),
-            'not': k.gercek,
-          },
-      ];
-    }
-
-    return {
-      'dersler': [for (final kod in kodlar) {'kod': kod, 'ad': dersAdi(widget.havuz, secimler, kod)}],
-      'program': program,
-      'kayitlar': kayitlar,
-      'notlar': notlar,
-      'syllabus': {
-        for (final kod in kodlar)
-          if (syllabusDeposu.getir(kod) case final sy?)
-            kod: {'haftalar': sy['haftalar'], 'agirliklar': sy['agirliklar'], 'tarihler': sy['tarihler']},
-      },
-    };
-  }
-
-  /// Türün toplam ağırlığı, o türdeki kalemlere eşit bölünür (ör. 2 quiz %10 → her biri %5).
-  double _kalemAgirligi(String kod, NotTuru tur, List<NotKalemi> kalemler) {
-    final ayar = notDefteri.turAyari(kod, tur);
-    final toplam = ayar.agirlik ?? 0;
-    if (toplam <= 0) return 0;
-    final adet = ayar.adet ?? kalemler.where((k) => k.tur == tur).length;
-    return adet == 0 ? 0 : toplam / adet;
-  }
-
   // ------------------------------------------------------------ istek
 
   Future<void> _gonder([String? hazir]) async {
@@ -220,7 +139,7 @@ class _AsistanSayfasiState extends State<AsistanSayfasi> {
     _asagiKaydir();
 
     try {
-      final veri = await _veriTopla();
+      final veri = await asistanVerisiTopla(widget.havuz, widget.secimler);
       final yanit = await http
           .post(
             Uri.parse('$kAsistanAdresi/api/asistan'),
@@ -320,6 +239,16 @@ class _AsistanSayfasiState extends State<AsistanSayfasi> {
           SizedBox(width: 8),
           Text('Asistan'),
         ]),
+        actions: [
+          TextButton.icon(
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+              builder: (_) => CalismaKocuSayfasi(havuz: widget.havuz, secimler: widget.secimler),
+            )),
+            icon: const Icon(Icons.route_outlined, size: 20),
+            label: const Text('Çalışma koçu'),
+          ),
+          const SizedBox(width: 8),
+        ],
       ),
       body: Column(
         children: [

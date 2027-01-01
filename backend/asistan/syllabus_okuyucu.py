@@ -1,4 +1,4 @@
-"""Syllabus okuyucu: PDF veya Excel syllabus'u Gemini'ye okutup yapılandırılmış veriye çevirir.
+"""Syllabus okuyucu: PDF, Excel ya da fotoğraf halindeki syllabus'u Gemini'ye okutup yapılandırılmış veriye çevirir.
 
 Çıkan veri: hoca, kitap, not ağırlıkları, hafta hafta konular, önemli tarihler.
 Sadece hafta numarası verilen tarihler (ör. "Midterm: Week 8") dönem başlangıcına göre
@@ -43,6 +43,7 @@ class Syllabus(BaseModel):
     kitap: Optional[str] = None
     agirliklar: list[Agirlik] = []
     haftalar: list[HaftaKonusu] = []
+    basliklar: list[str] = Field(default=[], description="Konular haftalara bölünmemişse, syllabus'taki sırayla konu başlıkları")
     tarihler: list[OnemliTarih] = []
 
 
@@ -54,6 +55,8 @@ TALIMAT = f"""Bu bir üniversite dersinin syllabus'u. İçinden şu bilgileri ç
   Her dersin sınavı olmak zorunda değil: sadece ödev, proje veya sunumdan oluşan derslerde
   sınav uydurma.
 - Hafta hafta işlenecek konular (en fazla {HAFTA_SAYISI} hafta). Konuları kısa yaz.
+- Syllabus konuları haftalara BÖLMEMİŞSE (sadece başlık ya da bölüm listesi varsa) hafta uydurma: haftalar boş kalsın,
+  konuları syllabus'taki sırayla 'basliklar' listesine yaz (en fazla 30). Haftalara bölünmüşse 'basliklar' boş kalsın.
 - Önemli tarihler: sınavlar ve teslimler. Tam tarih yazıyorsa tarih alanına, sadece hafta yazıyorsa
   hafta alanına yaz. Akademik yıl 2026-2027 güz dönemi; yıl yazmayan tarihler eylül-aralık için 2026,
   ocak için 2027'dir.
@@ -79,16 +82,33 @@ def _excel_metne(veri: bytes) -> str:
     return "\n".join(satirlar)[:60_000]
 
 
-def oku(dosya_adi: str, veri: bytes, ders_kodu: str, ders_adi: str = "") -> dict:
-    ad = dosya_adi.lower()
-    if ad.endswith(".pdf"):
-        icerik = types.Part.from_bytes(data=veri, mime_type="application/pdf")
-    elif ad.endswith((".xlsx", ".xlsm")):
-        icerik = types.Part(text="Syllabus (Excel'den metne çevrildi):\n" + _excel_metne(veri))
-    elif ad.endswith(".txt"):
-        icerik = types.Part(text=veri.decode("utf-8", errors="ignore")[:60_000])
-    else:
-        raise ValueError("Sadece PDF, Excel (.xlsx) veya metin (.txt) dosyası okunabilir.")
+RESIMLER = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp",
+            ".heic": "image/heic", ".heif": "image/heif"}
+FOTO_NOTU = """Syllabus fotoğraf olarak verildi. Birden fazla fotoğraf varsa aynı syllabus'un sayfalarıdır, birlikte oku.
+Net okuyamadığın tarih, yüzde veya konuyu tahmin etme; boş bırak ya da o satırı yazma.
+Fotoğrafta syllabus yoksa bütün listeleri boş bırak."""
+
+
+def _parca(ad: str, veri: bytes) -> types.Part:
+    """Yüklenen dosyayı Gemini'nin okuyabileceği hale getirir."""
+    ad = ad.lower()
+    uzanti = ad[ad.rfind("."):] if "." in ad else ""
+    if uzanti == ".pdf":
+        return types.Part.from_bytes(data=veri, mime_type="application/pdf")
+    if uzanti in RESIMLER:
+        return types.Part.from_bytes(data=veri, mime_type=RESIMLER[uzanti])
+    if uzanti in (".xlsx", ".xlsm"):
+        return types.Part(text="Syllabus (Excel'den metne çevrildi):\n" + _excel_metne(veri))
+    if uzanti == ".txt":
+        return types.Part(text=veri.decode("utf-8", errors="ignore")[:60_000])
+    raise ValueError("Sadece PDF, Excel (.xlsx), metin (.txt) veya fotoğraf (JPG, PNG) okunabilir.")
+
+
+def oku(dosyalar: list[tuple[str, bytes]], ders_kodu: str, ders_adi: str = "") -> dict:
+    """dosyalar: [(dosya adı, içerik)]. Birden fazla dosya tek syllabus'un sayfaları sayılır."""
+    icerik = [_parca(ad, veri) for ad, veri in dosyalar]
+    foto = any(ad.lower().endswith(tuple(RESIMLER)) for ad, _ in dosyalar)
+    talimat = TALIMAT + ("\n" + FOTO_NOTU if foto else "")
 
     ayar = types.GenerateContentConfig(
         response_mime_type="application/json",
@@ -100,7 +120,7 @@ def oku(dosya_adi: str, veri: bytes, ders_kodu: str, ders_adi: str = "") -> dict
         try:
             yanit = _client_al().models.generate_content(
                 model=model,
-                contents=[f"Ders: {ders_kodu} {ders_adi}".strip(), icerik, TALIMAT],
+                contents=[f"Ders: {ders_kodu} {ders_adi}".strip(), *icerik, talimat],
                 config=ayar,
             )
         except Exception as hata:  # noqa: BLE001
@@ -110,6 +130,8 @@ def oku(dosya_adi: str, veri: bytes, ders_kodu: str, ders_adi: str = "") -> dict
                 continue
             raise
         sonuc: Syllabus = yanit.parsed if isinstance(yanit.parsed, Syllabus) else Syllabus.model_validate_json(yanit.text)
+        if foto and not (sonuc.haftalar or sonuc.basliklar or sonuc.tarihler or sonuc.agirliklar):
+            raise ValueError("Fotoğraf okunamadı. Daha yakından, düz ve aydınlık bir fotoğraf dene.")
         return _zenginlestir(sonuc, model, round(time.time() - basla, 1))
     raise YogunHata(str(son_hata))
 
@@ -142,7 +164,9 @@ def _zenginlestir(s: Syllabus, model: str, sure: float) -> dict:
     return {
         "hoca": s.hoca, "kitap": s.kitap,
         "agirliklar": [a.model_dump() for a in s.agirliklar],
-        "haftalar": haftalar, "tarihler": tarihler,
+        "haftalar": haftalar,
+        "basliklar": [] if haftalar else [b.strip() for b in s.basliklar if b.strip()][:30],
+        "tarihler": tarihler,
         "donem": {"baslangic": DONEM_BASLANGIC.isoformat(), "hafta_sayisi": HAFTA_SAYISI},
         "model": model, "sure": sure,
     }

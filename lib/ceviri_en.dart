@@ -3,6 +3,102 @@
 
 /// Birebir metinler.
 const Map<String, String> kIngilizce = {
+  'konu başlığı':
+      'topics',
+  'Konular':
+      'Topics',
+  'Bu syllabus konuları haftalara bölmemiş, o yüzden sırayla listelendi.':
+      'This syllabus does not split the topics into weeks, so they are listed in order.',
+  'Konular bulunamadı. Konuların olduğu sayfayı da ekleyip yeniden yükle.':
+      'No topics found. Add the page with the topics and upload again.',
+  'Önceki gün':
+      'Previous day',
+  'Sonraki gün':
+      'Next day',
+  'Koça sor':
+      'Ask the coach',
+  'Bu gün boş. Dinlen ya da koçtan bir öneri al.':
+      'This day is free. Rest, or ask the coach for an idea.',
+  'Çalışma planın':
+      'Your study plan',
+  'Koçun önerisi':
+      "The coach's suggestion",
+  'Dersler':
+      'Classes',
+  'Kişisel notların':
+      'Your personal notes',
+  'Ayrıntıları görmek için bir güne dokun.':
+      'Tap a day to see the details.',
+  'Sonraki günler':
+      'After this week',
+  'Bugün ne çalışsam?':
+      'What should I study today?',
+  'Sınavım öne çekildi':
+      'My exam was moved earlier',
+  'konuya başlamadı':
+      'not started',
+  'konuyu çalışıyor':
+      'learning the topics',
+  'pekiştiriyor':
+      'reviewing',
+  'soru çözüyor':
+      'solving problems',
+  'Sohbet silinsin mi?':
+      'Delete this chat?',
+  'Sohbet ve plan silinir. Koçun senden öğrendikleri kalır.':
+      'The chat and the plan will be deleted. What the coach learned about you stays.',
+  'Sohbeti sil':
+      'Delete chat',
+  'Koç durumunu düşünüyor…':
+      'The coach is thinking…',
+  'Tekrar dene':
+      'Try again',
+  'Kontrol edildi':
+      'Checked',
+  'Kontrol edildi, koç hatasını düzeltti':
+      'Checked, the coach fixed its own mistake',
+  'Bana derslerinde nerede olduğunu anlat. Hangi gün neye çalışman iyi olur, birlikte bakalım.':
+      "Tell me where you are in your courses, and let's see what to study on which day.",
+  'Başlangıç':
+      'Getting started',
+  'Konu':
+      'Topics',
+  'Pekiştirme':
+      'Review',
+  'Soru çözümü':
+      'Problem solving',
+  'Ödev/proje':
+      'Homework/project',
+  'Hafif gün':
+      'Light day',
+  'Orta yoğunluk':
+      'Medium day',
+  'Yoğun gün':
+      'Busy day',
+  'Çalışma koçu':
+      'Study coach',
+  'Bu haftayı planla':
+      'Plan this week',
+  'Bugün hiç çalışamadım':
+      "I couldn't study today",
+  'Plan takvimine eklendi.':
+      'The plan was added to your calendar.',
+  'Takvimine eklendi':
+      'Added to your calendar',
+  'Planı takvimime ekle':
+      'Add the plan to my calendar',
+  'Koçun senden öğrendikleri':
+      'What the coach learned about you',
+  'Koça durumunu anlat…':
+      'Tell the coach what changed…',
+  'Haftanı birlikte planlayalım.':
+      "Let's plan your week together.",
+  'Koça ulaşılamadı. Sunucu çalışıyor mu?':
+      'The coach is not reachable. Is the server running?',
+  'Önce derslerini seçmelisin.':
+      'Please pick your courses first.',
+  'Plan hazırlanamadı. Tekrar dener misin?':
+      'The plan could not be prepared. Please try again.',
   'E-postanı kontrol et':
       'Check your email',
   'adresine 6 haneli bir kod gönderdik. Kod 15 dakika geçerli.':
@@ -27,8 +123,8 @@ const Map<String, String> kIngilizce = {
       'Participation',
   'not takibinde karşılığı yok':
       'not in grade tracking',
-  'PDF veya Excel syllabus yükle; konular haftalara, sınavlar takvime, ağırlıklar not takibine yerleşsin.':
-      'Upload a PDF or Excel syllabus: topics go into the weeks, exams into the calendar, weights into grade tracking.',
+  'PDF, Excel ya da fotoğraf yükle; konular haftalara, sınavlar takvime, ağırlıklar not takibine yerleşsin.':
+      'Upload a PDF, Excel file or photo of the syllabus: topics go into the weeks, exams into the calendar, weights into grade tracking.',
   'Dönem dışındayız.':
       'We are outside the term.',
   'Bu hafta':
@@ -41,8 +137,8 @@ const Map<String, String> kIngilizce = {
       'Upload a new syllabus',
   'Syllabus okunuyor…':
       'Reading the syllabus…',
-  'Bu dersin syllabus dosyasını yükle (PDF veya Excel).':
-      'Upload this course syllabus (PDF or Excel).',
+  'Bu dersin syllabus dosyasını yükle (PDF, Excel ya da fotoğraf).':
+      'Upload this course syllabus (PDF, Excel or photo).',
   'Yapay zekâ dosyayı okur: konuları dönemin haftalarına, sınav ve teslimleri takvime, not ağırlıklarını not takibine yerleştirir. Hiçbir şey sen onaylamadan eklenmez.':
       'AI reads the file: topics go into the term weeks, exams and deadlines into the calendar, grade weights into grade tracking. Nothing is added until you confirm.',
   'Dosya seç':
