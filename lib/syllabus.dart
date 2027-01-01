@@ -94,10 +94,13 @@ class SyllabusKarti extends StatelessWidget {
     final hafta = buHafta();
     String alt;
     if (sy == null) {
-      alt = cevir('PDF veya Excel syllabus yükle; konular haftalara, sınavlar takvime, ağırlıklar not takibine yerleşsin.');
+      alt = cevir('PDF, Excel ya da fotoğraf yükle; konular haftalara, sınavlar takvime, ağırlıklar not takibine yerleşsin.');
     } else {
       final konu = (sy['haftalar'] as List).cast<Map>().where((h) => h['hafta'] == hafta).firstOrNull;
-      alt = hafta == null
+      final basliklar = (sy['basliklar'] as List? ?? const []).length;
+      alt = basliklar > 0
+          ? '$basliklar ${cevir('konu başlığı')}'
+          : hafta == null
           ? cevir('Dönem dışındayız.')
           : '${cevir('Bu hafta')} ($hafta. ${cevir('hafta')}): ${konu?['konu'] ?? cevir('konu yazmıyor')}';
     }
@@ -137,16 +140,21 @@ class _SyllabusSayfasiState extends State<SyllabusSayfasi> {
   Future<void> _dosyaSec() async {
     const grup = XTypeGroup(
       label: 'Syllabus',
-      extensions: ['pdf', 'xlsx', 'txt'],
+      extensions: ['pdf', 'xlsx', 'txt', 'jpg', 'jpeg', 'png', 'webp', 'heic'],
       mimeTypes: [
         'application/pdf',
         'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
         'text/plain',
+        'image/jpeg',
+        'image/png',
+        'image/webp',
+        'image/heic',
       ],
-      uniformTypeIdentifiers: ['com.adobe.pdf', 'org.openxmlformats.spreadsheetml.sheet', 'public.plain-text'],
+      uniformTypeIdentifiers: ['com.adobe.pdf', 'org.openxmlformats.spreadsheetml.sheet', 'public.plain-text', 'public.image'],
     );
-    final dosya = await openFile(acceptedTypeGroups: [grup]);
-    if (dosya == null) return;
+    // Fotoğraf birden fazla sayfa olabilir; hepsi birlikte tek syllabus olarak okunur.
+    final dosyalar = await openFiles(acceptedTypeGroups: [grup]);
+    if (dosyalar.isEmpty) return;
     setState(() {
       _yukleniyor = true;
       _hata = null;
@@ -154,8 +162,10 @@ class _SyllabusSayfasiState extends State<SyllabusSayfasi> {
     try {
       final istek = http.MultipartRequest('POST', Uri.parse('$kAsistanAdresi/api/syllabus'))
         ..fields['ders_kodu'] = widget.kod
-        ..fields['ders_adi'] = widget.ad
-        ..files.add(http.MultipartFile.fromBytes('dosya', await dosya.readAsBytes(), filename: dosya.name));
+        ..fields['ders_adi'] = widget.ad;
+      for (final d in dosyalar) {
+        istek.files.add(http.MultipartFile.fromBytes('dosya', await d.readAsBytes(), filename: d.name));
+      }
       final yanit = await http.Response.fromStream(await istek.send().timeout(const Duration(seconds: 150)));
       final j = jsonDecode(utf8.decode(yanit.bodyBytes)) as Map<String, dynamic>;
       if (yanit.statusCode != 200) throw Exception(j['hata'] ?? 'Sunucu hatası (${yanit.statusCode})');
@@ -268,7 +278,7 @@ class _SyllabusSayfasiState extends State<SyllabusSayfasi> {
           children: [
             Icon(Icons.menu_book_outlined, size: 56, color: tema.colorScheme.primary),
             const SizedBox(height: 16),
-            Text('Bu dersin syllabus dosyasını yükle (PDF veya Excel).',
+            Text('Bu dersin syllabus dosyasını yükle (PDF, Excel ya da fotoğraf).',
                 textAlign: TextAlign.center, style: tema.textTheme.titleMedium),
             const SizedBox(height: 8),
             Text(
@@ -305,6 +315,7 @@ class _SyllabusSayfasiState extends State<SyllabusSayfasi> {
     final agirliklar = (sy['agirliklar'] as List? ?? const []).cast<Map>();
     final tarihler = (sy['tarihler'] as List? ?? const []).cast<Map>();
     final haftalar = (sy['haftalar'] as List? ?? const []).cast<Map>();
+    final basliklar = (sy['basliklar'] as List? ?? const []);
     final simdi = buHafta();
     return ListView(
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 32),
@@ -424,6 +435,37 @@ class _SyllabusSayfasiState extends State<SyllabusSayfasi> {
             ]),
           ),
         ],
+
+        // ---- haftalara bölünmemiş konular
+        if (basliklar.isNotEmpty) ...[
+          _baslik(tema, 'Konular'),
+          Card(
+            child: Column(children: [
+              for (var i = 0; i < basliklar.length; i++)
+                ListTile(
+                  dense: true,
+                  leading: CircleAvatar(
+                    radius: 14,
+                    backgroundColor: tema.colorScheme.surfaceContainerHighest,
+                    foregroundColor: tema.colorScheme.onSurface,
+                    child: m.Text('${i + 1}', style: const TextStyle(fontSize: 12)),
+                  ),
+                  title: m.Text('${basliklar[i]}', style: tema.textTheme.bodyLarge),
+                ),
+            ]),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(8),
+            child: Text('Bu syllabus konuları haftalara bölmemiş, o yüzden sırayla listelendi.',
+                style: tema.textTheme.bodySmall),
+          ),
+        ],
+        if (haftalar.isEmpty && basliklar.isEmpty)
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Text('Konular bulunamadı. Konuların olduğu sayfayı da ekleyip yeniden yükle.',
+                textAlign: TextAlign.center, style: tema.textTheme.bodyMedium),
+          ),
         const SizedBox(height: 12),
         m.Text('${cevir('Okuyan model')}: ${sy['model'] ?? '-'} · ${sy['sure'] ?? '-'} sn',
             style: tema.textTheme.bodySmall, textAlign: TextAlign.center),
