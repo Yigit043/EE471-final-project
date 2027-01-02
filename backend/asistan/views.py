@@ -13,7 +13,7 @@ from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle
 
-from . import koc, syllabus_okuyucu
+from . import canli, koc, syllabus_okuyucu
 from .cekirdek import MODEL, YogunHata, cevapla
 
 YOGUN = "Asistan şu an çok yoğun. Birkaç saniye sonra tekrar dener misin?"
@@ -88,7 +88,8 @@ def calisma_kocu(request):
         sonuc = koc.planla_yedekli(
             veri=veri, mesaj=mesaj, sohbet=d.get("sohbet") or [], tercihler=d.get("tercihler") or [],
             durumlar=d.get("durumlar") or {}, onceki=d.get("onceki") or [],
-            yapilanlar=d.get("yapilanlar") or [], dil=d.get("dil") or "tr")
+            yapilanlar=d.get("yapilanlar") or [], dil=d.get("dil") or "tr",
+            takma_adlar=d.get("takma_adlar") or {})
     except YogunHata:
         return Response({"hata": YOGUN}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
     except Exception as hata:  # noqa: BLE001
@@ -99,4 +100,37 @@ def calisma_kocu(request):
           f"{k['duzeltme']} düzeltme · {k['atilan']} atılan · {sonuc['model']} · {sonuc['sure']} sn")
     for h in k["ilk_hatalar"]:
         print("   ✗", h)
+    return Response(sonuc)
+
+
+@api_view(["POST"])
+@throttle_classes([AsistanKisitlamasi])
+def canli_oturum(request):
+    """Sesli koç için kısa ömürlü jeton. Ses bu sunucudan geçmez."""
+    d = request.data
+    if not (d.get("veri") or {}).get("dersler"):
+        return Response({"hata": "Önce derslerini seçmelisin."}, status=status.HTTP_400_BAD_REQUEST)
+    try:
+        sonuc = canli.oturum_ac(d["veri"], onceki=d.get("onceki") or [], durumlar=d.get("durumlar") or {},
+                                tercihler=d.get("tercihler") or [], dil=d.get("dil") or "tr", sira=int(d.get("sira") or 0),
+                                takma_adlar=d.get("takma_adlar") or {})
+    except Exception as hata:  # noqa: BLE001
+        print("Sesli koç hatası:", hata)
+        return Response({"hata": "Sesli görüşme başlatılamadı."}, status=status.HTTP_502_BAD_GATEWAY)
+    print(f"Sesli koç: {sonuc['model']} için jeton verildi")
+    return Response(sonuc)
+
+
+@api_view(["POST"])
+@throttle_classes([AsistanKisitlamasi])
+def koc_hafiza(request):
+    """Biten sesli görüşmeden hatırlanması gerekenleri çıkarır. Konuşma sunucuda saklanmaz."""
+    d = request.data
+    try:
+        sonuc = koc.hafiza_cikar(d.get("dersler") or [], d.get("konusma") or [], d.get("takma_adlar") or {},
+                                 d.get("tercihler") or [], d.get("dil") or "tr")
+    except Exception as hata:  # noqa: BLE001
+        print("Koç hafıza hatası:", hata)
+        return Response({"hata": "Konuşma kaydedilemedi."}, status=status.HTTP_502_BAD_GATEWAY)
+    print(f"Koç hafızası: {sonuc}")
     return Response(sonuc)

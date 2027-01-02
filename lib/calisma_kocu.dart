@@ -1,15 +1,13 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:flutter/material.dart' hide Text;
 import 'package:flutter/material.dart' as m show Text;
-import 'package:http/http.dart' as http;
 
-import 'asistan.dart' show kAsistanAdresi;
-import 'asistan_verisi.dart';
 import 'ceviri.dart';
 import 'data.dart';
 import 'koc_deposu.dart';
+import 'koc_istek.dart';
+import 'sesli_koc.dart';
 
 // Çalışma koçu: öğrenciyle konuşur, derslerin neresinde olduğunu öğrenir ve gün gün
 // hangi dersi nasıl çalışmanın iyi olacağını önerir. Saat saat program yapmaz.
@@ -41,6 +39,12 @@ class CalismaKocuSayfasi extends StatefulWidget {
 
 class _CalismaKocuSayfasiState extends State<CalismaKocuSayfasi> {
   final _depo = kocDeposu;
+
+  /// Sesli görüşmenin notları sayfa kapandıktan sonra da gelebilir.
+  void _depoDegisti() {
+    if (mounted) setState(() {});
+  }
+
   final _girdi = TextEditingController();
   final _kaydirma = ScrollController();
   bool _hazir = false;
@@ -54,12 +58,14 @@ class _CalismaKocuSayfasiState extends State<CalismaKocuSayfasi> {
     _depo.yukle().then((_) {
       if (!mounted) return;
       setState(() => _hazir = true);
+      _depo.addListener(_depoDegisti);
       _asagiKaydir();
     });
   }
 
   @override
   void dispose() {
+    _depo.removeListener(_depoDegisti);
     _girdi.dispose();
     _kaydirma.dispose();
     super.dispose();
@@ -93,68 +99,13 @@ class _CalismaKocuSayfasiState extends State<CalismaKocuSayfasi> {
     });
     _asagiKaydir();
     try {
-      final veri = await asistanVerisiTopla(widget.havuz, widget.secimler);
-      veri.remove('notlar'); // koçun notlara ihtiyacı yok, gönderilmez
-      final gecmis = _depo.sohbet.sublist(0, _depo.sohbet.length - 1);
-      final yanit = await http
-          .post(
-            Uri.parse('$kAsistanAdresi/api/koc'),
-            headers: {'Content-Type': 'application/json'},
-            body: jsonEncode({
-              'mesaj': mesaj,
-              'veri': veri,
-              'sohbet': [
-                for (final s in gecmis.length > 10 ? gecmis.sublist(gecmis.length - 10) : gecmis)
-                  {'rol': s['rol'], 'metin': s['metin']},
-              ],
-              'durumlar': _depo.durumlar,
-              'tercihler': _depo.tercihler,
-              'yapilanlar': _depo.yapilanlar,
-              'onceki': _depo.gunler,
-              'dil': dilAyari.ingilizce ? 'en' : 'tr',
-            }),
-          )
-          .timeout(const Duration(seconds: 150));
-      final j = jsonDecode(utf8.decode(yanit.bodyBytes)) as Map<String, dynamic>;
-      if (yanit.statusCode != 200) {
-        if (mounted) setState(() => _hata = '${j['hata'] ?? 'Sunucu hatası (${yanit.statusCode})'}');
-        return;
-      }
-      _isle(j);
-      await _depo.kaydet();
-      if (mounted) setState(() {});
-    } catch (e) {
-      debugPrint('Koç hatası: $e');
-      if (mounted) setState(() => _hata = 'Koça ulaşılamadı. Sunucu çalışıyor mu?');
+      await kocaSor(mesaj, widget.havuz, widget.secimler);
+    } on KocHatasi catch (e) {
+      if (mounted) setState(() => _hata = e.mesaj);
     } finally {
       if (mounted) setState(() => _bekliyor = false);
       _asagiKaydir();
     }
-  }
-
-  void _isle(Map<String, dynamic> j) {
-    for (final t in List<String>.from(j['tercihler'] as List? ?? const [])) {
-      if (!_depo.tercihler.contains(t)) _depo.tercihler.add(t);
-    }
-    for (final d in KocDeposu.liste(j['durumlar'])) {
-      _depo.durumlar['${d['ders']}'] = '${d['durum']}';
-    }
-    final gunler = KocDeposu.liste(j['gunler']);
-    if (gunler.isNotEmpty) {
-      _depo.gunler = gunler;
-      _depo.ileri = KocDeposu.liste(j['ileri']);
-      _depo.takvimde = false;
-    }
-    final kontrol = j['kontrol'] as Map? ?? const {};
-    _depo.sohbet.add({
-      'rol': 'model',
-      'metin': '${j['cevap'] ?? ''}'.trim().isEmpty ? '…' : '${j['cevap']}'.trim(),
-      'secenekler': j['secenekler'] ?? const <String>[],
-      'uyarilar': j['uyarilar'] ?? const <String>[],
-      'yeni_isler': KocDeposu.liste(j['yeni_isler']),
-      'plan': gunler.isNotEmpty,
-      'duzeltti': ((kontrol['duzeltme'] as num?) ?? 0) > 0,
-    });
   }
 
   // ------------------------------------------------------------ plan
@@ -186,6 +137,15 @@ class _CalismaKocuSayfasiState extends State<CalismaKocuSayfasi> {
     if (!mounted) return;
     setState(() {});
     ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Plan takvimine eklendi.')));
+  }
+
+  Future<void> _sesliAc() async {
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => SesliKocSayfasi(havuz: widget.havuz, secimler: widget.secimler),
+    ));
+    if (!mounted) return;
+    setState(() {}); // konuşmada değişen plan ve sohbet burada da görünsün
+    _asagiKaydir();
   }
 
   Future<void> _temizle() async {
@@ -225,6 +185,11 @@ class _CalismaKocuSayfasiState extends State<CalismaKocuSayfasi> {
           Text('Çalışma koçu'),
         ]),
         actions: [
+          TextButton.icon(
+            onPressed: _bekliyor ? null : _sesliAc,
+            icon: const Icon(Icons.call_outlined, size: 20),
+            label: const Text('Konuş'),
+          ),
           if (_depo.sohbet.isNotEmpty)
             IconButton(
               tooltip: cevir('Sohbeti sil'),
@@ -243,7 +208,7 @@ class _CalismaKocuSayfasiState extends State<CalismaKocuSayfasi> {
                   controller: _kaydirma,
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
                   children: [
-                    if (_depo.durumlar.isNotEmpty || _depo.tercihler.isNotEmpty) _bilinenler(tema),
+                    if (_depo.durumlar.isNotEmpty || _depo.tercihler.isNotEmpty || _depo.takmaAdlar.isNotEmpty) _bilinenler(tema),
                     if (_hazir && _depo.sohbet.isEmpty) const _Karsilama(),
                     for (var i = 0; i < _depo.sohbet.length; i++) ...[
                       _Balon(mesaj: _depo.sohbet[i]),
@@ -305,6 +270,15 @@ class _CalismaKocuSayfasiState extends State<CalismaKocuSayfasi> {
           expandedCrossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Wrap(spacing: 6, runSpacing: 6, children: [
+              for (final t in _depo.takmaAdlar.entries)
+                InputChip(
+                  avatar: const Icon(Icons.record_voice_over_outlined, size: 16),
+                  label: m.Text('${t.key} = ${t.value}'),
+                  onDeleted: () {
+                    setState(() => _depo.takmaAdlar.remove(t.key));
+                    _depo.kaydet();
+                  },
+                ),
               for (final d in _depo.durumlar.entries)
                 InputChip(
                   label: m.Text('${d.key}: ${cevir(_durumAdlari[d.value] ?? d.value)}'),
@@ -352,21 +326,16 @@ class _CalismaKocuSayfasiState extends State<CalismaKocuSayfasi> {
               ]),
             ),
           ),
-        Row(children: [
-          Icon(Icons.verified_outlined, size: 16, color: tema.colorScheme.outline),
-          const SizedBox(width: 6),
-          Expanded(
-            child: Text(
-              mesaj['duzeltti'] == true ? 'Kontrol edildi, koç hatasını düzeltti' : 'Kontrol edildi',
-              style: tema.textTheme.bodySmall,
-            ),
-          ),
-          FilledButton.tonalIcon(
+        KontrolKarti(mesaj: mesaj),
+        const SizedBox(height: 4),
+        Align(
+          alignment: Alignment.centerRight,
+          child: FilledButton.tonalIcon(
             onPressed: _bekliyor || _depo.takvimde ? null : _takvimeEkle,
             icon: Icon(_depo.takvimde ? Icons.check : Icons.event_available_outlined, size: 18),
             label: Text(_depo.takvimde ? 'Takvimine eklendi' : 'Planı takvimime ekle'),
           ),
-        ]),
+        ),
         const SizedBox(height: 12),
       ];
 
@@ -468,6 +437,49 @@ class _Balon extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
         ),
         child: SelectableText('${mesaj['metin']}', style: tema.textTheme.bodyMedium),
+      ),
+    );
+  }
+}
+
+/// Planın denetlendiğini gösterir; koç ilk taslağında hata yaptıysa dokununca hangileri olduğu açılır.
+class KontrolKarti extends StatelessWidget {
+  const KontrolKarti({super.key, required this.mesaj});
+
+  final Map<String, dynamic> mesaj;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final liste = List<String>.from(mesaj['duzeltilenler'] as List? ?? const []);
+    if (liste.isEmpty) {
+      return Card(
+        child: ListTile(
+          dense: true,
+          leading: const Icon(Icons.verified_outlined, color: Colors.green),
+          title: Text(mesaj['duzeltti'] == true ? 'Kontrol edildi, koç hatasını düzeltti' : 'Kontrol edildi, hata yok'),
+        ),
+      );
+    }
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: ExpansionTile(
+        shape: const Border(),
+        leading: Icon(Icons.auto_fix_high, color: tema.colorScheme.primary),
+        title: m.Text('${liste.length} ${cevir('hata bulundu, koç düzeltti')}', style: tema.textTheme.titleSmall),
+        subtitle: Text('İlk taslakta ne yanlıştı?', style: tema.textTheme.bodySmall),
+        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        children: [
+          for (final d in liste)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                const Icon(Icons.check_circle, size: 18, color: Colors.green),
+                const SizedBox(width: 8),
+                Expanded(child: m.Text(d, style: tema.textTheme.bodyMedium)),
+              ]),
+            ),
+        ],
       ),
     );
   }

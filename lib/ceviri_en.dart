@@ -3,6 +3,56 @@
 
 /// Birebir metinler.
 const Map<String, String> kIngilizce = {
+  'Konuştuklarımızı not alıyorum…':
+      'Saving what we talked about…',
+  'Yeni not yok.':
+      'Nothing new to remember.',
+  'Not aldım. "Koçun senden öğrendikleri" bölümünde görebilirsin.':
+      'Saved. You can see it under "What the coach learned about you".',
+  'Konuşma not alınamadı.':
+      'The conversation could not be saved.',
+  'Sen':
+      'You',
+  'Koç':
+      'Coach',
+  'Konuş':
+      'Talk',
+  'Koçla konuş':
+      'Talk to the coach',
+  'Sesli görüşme şimdilik sadece tarayıcıda çalışıyor.':
+      'Voice calls work only in the browser for now.',
+  'Görüşme sona erdi. Devam etmek için yeniden başlat.':
+      'The call ended. Start again to continue.',
+  'Sesli görüşme başlatılamadı.':
+      'The voice call could not start.',
+  'Planına bakıyorum…':
+      'Checking your plan…',
+  'Bağlanıyor…':
+      'Connecting…',
+  'Koç konuşuyor':
+      'The coach is speaking',
+  'Görüşme bitti':
+      'Call ended',
+  'Mikrofon kapalı':
+      'Microphone is off',
+  'Seni dinliyorum':
+      'Listening to you',
+  'Yeni planın':
+      'Your new plan',
+  'Mikrofonu aç':
+      'Unmute',
+  'Mikrofonu kapat':
+      'Mute',
+  'Görüşmeyi bitir':
+      'End call',
+  'Yeniden başlat':
+      'Start again',
+  'hata bulundu, koç düzeltti':
+      'mistakes found, fixed by the coach',
+  'İlk taslakta ne yanlıştı?':
+      'What was wrong in the first draft?',
+  'Kontrol edildi, hata yok':
+      'Checked, no mistakes',
   'konu başlığı':
       'topics',
   'Konular':
