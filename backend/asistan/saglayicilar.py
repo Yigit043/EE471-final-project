@@ -29,6 +29,7 @@ class KotaHatasi(Exception):
     def __init__(self, mesaj: str, bekle: float | None = None):
         super().__init__(mesaj)
         self.bekle = bekle
+        self.cok_buyuk = "request too large" in mesaj.lower()  # tek istek sınırdan büyük: beklemek çözmez
 
 
 @dataclass
@@ -99,18 +100,23 @@ def _uyumlu(saglayici: str, ad: str, sistem: str, mesajlar: list[dict], dusunme:
         "messages": [{"role": "system", "content": sistem}]
         + [{"role": "assistant" if m["rol"] == "model" else "user", "content": m["metin"]} for m in mesajlar],
         "response_format": {"type": "json_object"},
+        "max_completion_tokens": 4096,  # plan yarıda kesilmesin; Groq'un dakikada 8.000 token sınırına da sığar
     }
     if "gpt-oss" in ad:
         govde["reasoning_effort"] = dusunme.lower()  # Gemini'deki düşünme seviyesinin karşılığı
     basla = time.time()
     y = requests.post(f"{adres}/chat/completions", json=govde, timeout=ZAMAN_ASIMI,
                    headers={"Authorization": f"Bearer {anahtar}"})
-    if y.status_code == 429:
+    if y.status_code in (413, 429):
         try:
             bekle = float(y.headers.get("retry-after", ""))
         except ValueError:
             bekle = None
         raise KotaHatasi(y.text[:300], bekle)
+    if y.status_code == 400 and "json_validate_failed" in y.text:
+        # Model bozuk JSON yazmış: bu modelin hatasıdır, koç düzeltmesini ister.
+        bozuk = (y.json().get("error") or {}).get("failed_generation") or ""
+        return Yanit(bozuk, round(time.time() - basla, 2))
     if not y.ok:
         raise RuntimeError(f"{saglayici} {y.status_code}: {y.text[:300]}")
     j = y.json()

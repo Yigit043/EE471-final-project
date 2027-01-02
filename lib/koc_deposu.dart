@@ -16,6 +16,7 @@ class KocDeposu extends ChangeNotifier {
   List<Map<String, dynamic>> ileri = []; // 7 günden sonrası, kaba
   Map<String, String> durumlar = {}; // ders kodu -> durum
   List<String> tercihler = [];
+  Map<String, String> takmaAdlar = {}; // ders kodu -> öğrencinin dediği ad
   List<String> yapilanlar = [];
   bool takvimde = false;
   bool _yuklendi = false;
@@ -34,12 +35,74 @@ class KocDeposu extends ChangeNotifier {
       gunler = liste(j['gunler']);
       ileri = liste(j['ileri']);
       durumlar = Map<String, String>.from(j['durumlar'] as Map? ?? const {});
+      takmaAdlar = Map<String, String>.from(j['takma_adlar'] as Map? ?? const {});
       tercihler = List<String>.from(j['tercihler'] as List? ?? const []);
       yapilanlar = List<String>.from(j['yapilanlar'] as List? ?? const []);
       takvimde = j['takvimde'] == true;
     } catch (_) {
       // Bozuk kayıt: boş başla.
     }
+  }
+
+  /// Koçun cevabını sohbete ekler; plan, durum ve tercihleri günceller.
+  void cevabiIsle(Map<String, dynamic> j) {
+    for (final t in List<String>.from(j['tercihler'] as List? ?? const [])) {
+      if (!tercihler.contains(t)) tercihler.add(t);
+    }
+    for (final d in liste(j['durumlar'])) {
+      durumlar['${d['ders']}'] = '${d['durum']}';
+    }
+    for (final t in (j['takma_adlar'] as Map? ?? const {}).entries) {
+      takmaAdVer('${t.key}', '${t.value}');
+    }
+    final yeniGunler = liste(j['gunler']);
+    if (yeniGunler.isNotEmpty) {
+      gunler = yeniGunler;
+      ileri = liste(j['ileri']);
+      takvimde = false;
+    }
+    final kontrol = j['kontrol'] as Map? ?? const {};
+    sohbet.add({
+      'rol': 'model',
+      'metin': '${j['cevap'] ?? ''}'.trim().isEmpty ? '…' : '${j['cevap']}'.trim(),
+      'secenekler': j['secenekler'] ?? const <String>[],
+      'uyarilar': j['uyarilar'] ?? const <String>[],
+      'yeni_isler': liste(j['yeni_isler']),
+      'plan': yeniGunler.isNotEmpty,
+      'duzeltti': ((kontrol['duzeltme'] as num?) ?? 0) > 0,
+      'duzeltilenler': kontrol['duzeltilenler'] ?? const <String>[],
+    });
+  }
+
+  /// Sesli görüşmeden çıkan notları işler. Dönen: kaç şey değişti.
+  int hafizayaEkle(Map<String, dynamic> j) {
+    var adet = 0;
+    for (final t in (j['takma_adlar'] as Map? ?? const {}).entries) {
+      if (takmaAdVer('${t.key}', '${t.value}') == null) adet++;
+    }
+    for (final d in (j['durumlar'] as Map? ?? const {}).entries) {
+      durumlar['${d.key}'] = '${d.value}';
+      adet++;
+    }
+    for (final s in List<String>.from(j['sil'] as List? ?? const [])) {
+      if (tercihler.remove(s)) adet++;
+    }
+    for (final e in List<String>.from(j['ekle'] as List? ?? const [])) {
+      if (!tercihler.contains(e)) {
+        tercihler.add(e);
+        adet++;
+      }
+    }
+    return adet;
+  }
+
+  /// Derse takma ad verir. Ad başka bir derste kullanılıyorsa o dersin kodunu döner, kaydetmez.
+  String? takmaAdVer(String kod, String ad) {
+    for (final t in takmaAdlar.entries) {
+      if (t.key != kod && t.value.toLowerCase() == ad.toLowerCase()) return t.key;
+    }
+    takmaAdlar[kod] = ad;
+    return null;
   }
 
   /// Takvime eklenmiş planın verilen güne düşen kısmı.
@@ -88,6 +151,7 @@ class KocDeposu extends ChangeNotifier {
           'ileri': ileri,
           'durumlar': durumlar,
           'tercihler': tercihler,
+          'takma_adlar': takmaAdlar,
           'yapilanlar': yapilanlar,
           'takvimde': takvimde,
         }));

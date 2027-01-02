@@ -6,6 +6,7 @@ her model aynı soruyu görür. 'beklenen' modele gösterilmez; cevap ona göre 
   hafif      : bu günler planda varsa yükü hafif olmalı
   ders_var   : bu dersler planda olmalı
   ders_yok   : bu dersler planda olmamalı
+  is_yok     : bu iş (ders, başlık) için çalışma konmamalı; dersin konusuna çalışmak serbest
   gunluk_ders: bir günde en fazla bu kadar ders
   en_cok     : en çok güne yayılan ders bu olmalı
   ilk_asama  : dersin plandaki ilk çalışması bu aşamalardan biri olmalı
@@ -93,7 +94,7 @@ SENARYOLAR = [
     dict(ad="tek_ders", kayitlar=YOGUN, mesaj="Bu hafta sadece EE333 vizesine çalışacağım, diğer derslere plan yapma.",
          beklenen=dict(ders_var=["EE333"], ders_yok=["EE451", "EE471", "MTH454"])),
     dict(ad="odev_bitti", kayitlar=NORMAL, mesaj="EE451 ödevini dün bitirdim, onu plandan çıkar.",
-         beklenen=dict(ders_yok=["EE451"], ders_var=["EE471"])),
+         beklenen=dict(is_yok=("EE451", "Homework 3"), ders_var=["EE471"])),
     dict(ad="zor_ders", kayitlar=[ODEV451, SUNUM471, dict(VIZE333, teslim="2026-11-15T10:00")],
          mesaj="Elektromanyetik beni çok zorluyor, en çok ona zaman ayıralım.",
          beklenen=dict(en_cok="EE333")),
@@ -148,6 +149,11 @@ def puanla(s: dict, plan: dict) -> list[str]:
             ilk.setdefault(c["ders"], c["asama"])
     sorun += [f"{d} planda yok" for d in b.get("ders_var", []) if d not in ilk]
     sorun += [f"{d} istenmediği halde planda" for d in b.get("ders_yok", []) if d in ilk]
+    if "is_yok" in b:
+        ders, baslik = b["is_yok"]
+        if any(c["ders"] == ders and (c.get("is") == baslik or c["asama"] == "teslim" or baslik.lower() in c["ne"].lower())
+               for g in gunler for c in g["calismalar"]):
+            sorun.append(f"biten iş hâlâ planda: {ders} {baslik}")
     sorun += [f"{d} yanlış aşamadan başladı ({ilk.get(d, 'yok')})" for d, a in b.get("ilk_asama", {}).items()
               if ilk.get(d) not in a]
     anlasilan = {d["ders"]: d["durum"] for d in plan["durumlar"]}

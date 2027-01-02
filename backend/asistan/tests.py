@@ -6,9 +6,10 @@ from django.test import TestCase, override_settings
 
 from hesaplar.tests import KISITSIZ
 
-from . import koc, syllabus_okuyucu
+from . import canli, koc, syllabus_okuyucu
 from .cekirdek import Araclar
-from .saglayicilar import Yanit, json_ayikla
+from .management.commands import karsilastir
+from .saglayicilar import KotaHatasi, Yanit, json_ayikla
 from .senaryolar import SENARYOLAR, SIMDI, puanla, veri
 
 
@@ -98,6 +99,24 @@ class KocTesti(TestCase):
         self.assertIn("tarihinden sonra", sahte.call_args[0][2][-1]["metin"])
         self.assertEqual((len(r["gunler"][0]["calismalar"]), r["kontrol"]["duzeltme"], r["kontrol"]["atilan"]), (2, 1, 0))
 
+    def test_duzeltilenler_ekranda(self):
+        ilk, son = _plan(_g(CMT, _c())), _plan(_g(SAL, _c(), I2))
+        r, _ = self.kos(ilk, son)
+        self.assertEqual(r["kontrol"]["duzeltilenler"], [
+            "EE451: Çalışmayı teslim ya da sınav tarihinden sonraya koymuştu", "EE471: 'Mini project 3' unutulmuştu"])
+        self.assertIn("It forgot", self.kos(ilk, son, dil="en")[0]["kontrol"]["duzeltilenler"][1])
+        self.assertEqual(self.kos(son)[0]["kontrol"]["duzeltilenler"], [])
+
+    def test_her_hatanin_gorunen_hali_var(self):
+        """denetle() içine yeni bir kural eklenirse ekran metni de eklensin."""
+        soru, dort = _c("EE333", "soru", None), [_c(d, is_id=None) for d in ("EE451", "EE471", "EE333", "MTH454")]
+        for gun, ek in [(_g(CMT, _c()), {}), (_g(SAL, _c("EE999", is_id=None)), {}), (_g(SAL, _c(ne="18:00'de")), {}),
+                        (_g(SAL, _c()), {"kisitlar": [{"tarih": SAL}]}), (_g(SAL, *dort), {}), (_g("2026-11-20", _c()), {}),
+                        (_g(SAL, _c()), {"kisitlar": [{"tarih": SAL, "tur": "az"}]}), (_g(SAL, _c(is_id="i9")), {}),
+                        (_g(SAL, soru), {"durumlar": [{"ders": "EE333", "durum": "baslamadi"}]})]:
+            hatalar = koc.denetle(koc._coz(_plan(gun, **ek)), koc.Ortam(self.veri, SIMDI))[0]
+            self.assertTrue(hatalar and koc.gorunen_duzeltmeler(hatalar, [], "tr"), hatalar)
+
     def test_duzelmeyen_satir_atilir(self):
         kotu = _plan(_g(CMT, _c(), I2))
         r, sahte = self.kos(kotu, kotu, kotu)
@@ -133,6 +152,14 @@ class KocTesti(TestCase):
         self.assertEqual(cagri, [("gemini:a", koc.DUSUNME), ("groq:y", "LOW")])
         self.assertEqual(r["model"], "y")
 
+    def test_takma_adlar(self):
+        ek = {"takma_adlar": [{"ders": "ee 451", "ad": "haberleşme"}, {"ders": "EE471", "ad": "Haberleşme"},
+                              {"ders": "EE333", "ad": "EE333"}, {"ders": "EE999", "ad": "x"}]}
+        r, sahte = self.kos(_plan(_g(SAL, _c(), I2), **ek), takma_adlar={"MTH454": "numerik"})
+        self.assertEqual(r["takma_adlar"], {"EE451": "haberleşme"})  # aynı ad ikinci derse verilmez
+        self.assertIn("MTH454 = numerik", sahte.call_args[0][2][0]["metin"])
+        self.assertNotIn("takma_adlar", self.kos(_plan(_g(SAL, _c(), I2)))[1].call_args[0][2][0]["metin"])
+
     def test_gece_bugune_yazmaz(self):
         o = koc.Ortam(self.veri, SIMDI.replace(hour=22))
         self.assertEqual(o.gunler[0].isoformat(), SAL)
@@ -146,6 +173,29 @@ class KocTesti(TestCase):
                 "gunler": [_g("2026-11-09", _c())]}
         self.assertEqual(len(puanla(hasta, plan)), 3)  # yasak gün, EE471 yok, geçici durum tercih sanılmış
         self.assertEqual(len(SENARYOLAR), 20)
+
+    def test_biten_odev_puanlamasi(self):
+        s = next(s for s in SENARYOLAR if s["ad"] == "odev_bitti")
+
+        def puan(c):
+            return puanla(s, {"cevap": "", "durumlar": [], "tercihler": [], "gunler": [_g(SAL, I2, c)]})
+        self.assertEqual(puan(_c(asama="soru", is_id=None)), [])
+        self.assertEqual(len(puan(_c(asama="teslim", is_id=None))), 1)
+        self.assertEqual(len(puan({**_c(asama="konu"), "is": "Homework 3"})), 1)
+
+    def test_rapor_sayaclari(self):
+        r = {"senaryo": "basit_hafta", "anladi": True, "ilk_hata": 0, "duzeltme": 0, "atilan": 0, "gunler": [_g(SAL, _c())]}
+        self.assertTrue(karsilastir.ilk_seferde(r))
+        self.assertFalse(karsilastir.ilk_seferde({**r, "duzeltme": 1}))                    # eski kayıt, unutulan iş
+        self.assertFalse(karsilastir.ilk_seferde({**r, "duzeltme": 1, "ilk_eksik": ["EE471"]}))
+        self.assertTrue(karsilastir.ilk_seferde({**r, "senaryo": "tek_ders", "duzeltme": 1}))  # öğrenci istemedi
+        bos = {**r, "gunler": []}
+        self.assertFalse(karsilastir.ilk_seferde(bos) or karsilastir.sonunda_gecerli(bos))
+        self.assertTrue(karsilastir.sonunda_gecerli({**bos, "senaryo": "once_sormali"}))
+
+    def test_cok_buyuk_istek(self):
+        self.assertTrue(KotaHatasi("Request too large for model").cok_buyuk)
+        self.assertFalse(KotaHatasi("Rate limit reached").cok_buyuk)
 
 
 @override_settings(REST_FRAMEWORK=KISITSIZ)
@@ -190,3 +240,37 @@ class SyllabusFotoTesti(TestCase):
         self.assertIn("Maxwell equations; Plane waves", koc.Ortam(v, SIMDI).anlat())
         araclar = {f.__name__: f for f in Araclar(v).hepsi()}
         self.assertEqual(len(araclar["ders_konulari"]("EE333")["konu_basliklari"]), 2)
+
+
+@override_settings(REST_FRAMEWORK=KISITSIZ)
+class SesliKocTesti(TestCase):
+    def test_jeton_ve_kurulum(self):
+        govde = {"veri": veri(SENARYOLAR[0]), "onceki": [_g(SAL, _c())], "tercihler": ["Sabah çalışamıyor"], "sira": 0,
+                 "takma_adlar": {"EE451": "haberleşme"}}
+        with patch.object(canli, "_client_al") as istemci:
+            istemci.return_value.auth_tokens.create.return_value.name = "auth_tokens/abc"
+            r = self.client.post("/api/canli", govde, content_type="application/json").json()
+            kisit = istemci.return_value.auth_tokens.create.call_args.kwargs["config"].live_connect_constraints
+        self.assertTrue(r["adres"].startswith("wss://") and r["adres"].endswith("auth_tokens/abc"))
+        self.assertEqual(r["kurulum"]["setup"]["model"], "models/" + canli.MODELLER[0])
+        talimat = r["kurulum"]["setup"]["systemInstruction"]["parts"][0]["text"]
+        self.assertEqual(talimat, kisit.config.system_instruction)
+        for parca in ("EE451", "ders notunu oku", "Sabah çalışamıyor", "EE451 = haberleşme"):
+            self.assertIn(parca, talimat)
+        araclar = r["kurulum"]["setup"]["tools"][0]["functionDeclarations"]
+        self.assertEqual([(a["name"], a["behavior"]) for a in araclar], [("plani_guncelle", "NON_BLOCKING")])
+
+    def test_gorusmeden_hafiza(self):
+        cevap = json.dumps({"takma_adlar": [{"ders": "EE451", "ad": "haberleşme"}, {"ders": "EE999", "ad": "x"}],
+                            "durumlar": [{"ders": "EE333", "durum": "baslamadi"}],
+                            "ekle": ["Salı akşamları kursu var", "Sabah çalışamıyor"], "sil": ["eski", "listede yok"]})
+        with patch.object(koc, "json_sor", return_value=Yanit(cevap, 1.0)) as sahte:
+            r = self.client.post("/api/koc-hafiza", {
+                "dersler": veri(SENARYOLAR[0])["dersler"], "tercihler": ["Sabah çalışamıyor", "eski"],
+                "konusma": [{"rol": "user", "metin": "451'e haberleşme diyorum"}]}, content_type="application/json").json()
+        self.assertEqual(r, {"takma_adlar": {"EE451": "haberleşme"}, "durumlar": {"EE333": "baslamadi"},
+                             "ekle": ["Salı akşamları kursu var"], "sil": ["eski"]})
+        self.assertIn("Öğrenci: 451'e haberleşme diyorum", sahte.call_args[0][2][0]["metin"])
+
+    def test_ders_yoksa(self):
+        self.assertEqual(self.client.post("/api/canli", {}, content_type="application/json").status_code, 400)

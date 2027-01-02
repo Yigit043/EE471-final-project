@@ -31,5 +31,7 @@ urlpatterns = [
     path("api/saglik", asistan.saglik),
     path("api/asistan", asistan.asistan),
     path("api/koc", asistan.calisma_kocu),
+    path("api/canli", asistan.canli_oturum),
+    path("api/koc-hafiza", asistan.koc_hafiza),
     path("api/syllabus", asistan.syllabus),
 ]

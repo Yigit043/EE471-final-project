@@ -82,6 +82,12 @@ class YeniIs(BaseModel):
     saat: str = "23:59"
 
 
+class TakmaAd(BaseModel):
+    """Öğrencinin derse verdiği ad, ör. EE451 = haberleşme."""
+    ders: str
+    ad: str
+
+
 class Plan(BaseModel):
     cevap: str = ""
     secenekler: list[str] = []
@@ -90,6 +96,7 @@ class Plan(BaseModel):
     gunler: list[Gun] = []
     ileri: list[Donem] = []
     yeni_isler: list[YeniIs] = []
+    takma_adlar: list[TakmaAd] = []
     uyarilar: list[str] = []
     tercihler: list[str] = []
 
@@ -123,6 +130,7 @@ PLANIN BİÇİMİ:
 - 'neden': tek kısa cümle, öğrencinin durumuna dayalı (ör. 'Sınava 5 gün var ve konuya daha başlamadın').
 - Bir işe çalışma, o işin tarihinden önce olur. Bu {GUN_SAYISI} gün içinde tarihi olan her işe plan içinde yer ver;
   veremiyorsan nedenini 'uyarilar'a yaz. Öğrencinin plan istemediği dersi koyma.
+- Öğrenci bir ödevi ya da projeyi bitirdiğini söylerse o işe artık çalışma koyma ve unutulmuş iş sayma.
 - Sınava girmek, derse gitmek ya da sunum yapmak çalışma DEĞİLDİR; 'sınava gir' gibi satırlar yazma. Sınav günü
   en fazla kısa bir tekrar ya da sınavdan sonra başka derse hafif bir başlangıç olabilir.
 - Boş bıraktığın günü listeye yazma.
@@ -138,7 +146,8 @@ KONUŞMA:
 - 'cevap' öğrenciye doğrudan seslenir: 2-4 cümle. Önce söylediğine karşılık ver, sonra önerini ve mantığını anlat
   (ör. 'Bugün EE333'e başlangıç yapıp yanında EE451'i pekiştirmen bence daha iyi olur, çünkü...'). Yargılama, abartılı övme.
 - Öğrenci sadece soru sorduysa ya da sohbet ediyorsa cevap ver; planı değiştirmen gerekmiyorsa 'gunler' boş kalsın.
-- 'tercihler': sadece kalıcı alışkanlıklar (ör. 'Sabahları çalışamıyor'). 'Bugün hastayım' gibi geçici şeyleri yazma.
+- 'tercihler': sadece kalıcı alışkanlıklar (ör. 'Sabahları çalışamıyor'). 'Bugün hastayım',
+  'I have a cold, I can't study today' gibi geçici durumları yazma; onların yeri 'kisitlar'.
 - Metinlerde markdown kullanma.
 
 Sadece şu biçimde JSON döndür:
@@ -343,8 +352,66 @@ def _coz(metin: str) -> Plan:
     j["gunler"] = [g for g in j["gunler"] if g["calismalar"]]
     j["ileri"] = [d for d in temiz(j.get("ileri"), "ders") if d.get("baslangic") and d.get("bitis") and d.get("ne")]
     j["yeni_isler"] = [y for y in temiz(j.get("yeni_isler"), "tarih") if y.get("ders") and y.get("baslik")]
+    j["takma_adlar"] = [t for t in temiz(j.get("takma_adlar"), "ders") if t.get("ad")]
     j["cevap"] = j.get("cevap") or ""
     return Plan.model_validate(j)
+
+
+def takma_ad_metni(adlar: dict[str, str]) -> str:
+    return "Öğrencinin derslere verdiği adlar: " + ("; ".join(f"{_kod(k)} = {v}" for k, v in adlar.items()) or "henüz bilinmiyor")
+
+
+TAKMA_AD_KURALI = """Konuşma dili: 'cevap', 'neden' ve 'uyarilar' metinlerinde ders KODU yazma; öğrencinin verdiği adı kullan.
+Adı bilinmeyen derse resmi adından kısa ve doğal bir ad ver (ör. 'Electromagnetic Waves' -> 'elektromanyetik').
+'ders' alanlarında her zaman kod yaz. Öğrenci bir derse kendi verdiği adı söylerse (ör. 'haberleşme' dediği ders EE451)
+JSON'a şunu da ekle: "takma_adlar":[{"ders":"KOD","ad":""}]. Söylemediyse bu alanı yazma."""
+
+
+def takma_adlari_temizle(yeni: list[TakmaAd], eski: dict[str, str], dersler) -> dict[str, str]:
+    """Yabancı dersi, kodun kendisini ve başka derste kullanılan adı almaz."""
+    sonuc, dolu = {}, {v.casefold(): _kod(k) for k, v in eski.items()}
+    for t in yeni:
+        kod, ad = _kod(t.ders), t.ad.strip()[:40]
+        if kod in dersler and ad and _kod(ad) != kod and dolu.get(ad.casefold(), kod) == kod:
+            sonuc[kod] = ad
+            dolu[ad.casefold()] = kod
+    return sonuc
+
+
+# Denetleme mesajlarının öğrenciye gösterilen hali: (kalıp, Türkçe, İngilizce)
+_GORUNEN = [
+    (r"konuya daha başlamadı", "Konuya başlamadan soru çözümü veya tekrar önermişti",
+     "It suggested practice before the topic was started"),
+    (r"işin tarihinden sonra", "Çalışmayı teslim ya da sınav tarihinden sonraya koymuştu",
+     "It placed the work after the deadline or exam"),
+    (r"sınav günü yeni konuya", "Sınav günü yeni konuya başlatmıştı", "It started a new topic on the exam day"),
+    (r"çalışamayacağını söyledi", "Çalışamam dediğin güne çalışma koymuştu",
+     "It planned work on a day you said you can't study"),
+    (r"az çalışabilir dedi", "Az vaktin olan günü yoğun yapmıştı", "It made a day with little time too busy"),
+    (r"bir güne en fazla", "Bir güne çok fazla ders koymuştu", "It put too many courses in one day"),
+    (r"saat yazılmış", "Saat saat plan yapmaya çalışmıştı", "It tried to plan hour by hour"),
+    (r"derslerinde yok", "Almadığın bir dersi plana koymuştu", "It added a course you don't take"),
+    (r"diye bir iş yok|bu dersin işi değil", "Bir çalışmayı yanlış ödev ya da sınava bağlamıştı",
+     "It linked work to the wrong assignment or exam"),
+    (r"plan dışı gün", "Planlanan haftanın dışına çıkmıştı", "It planned outside the week"),
+    (r"aynı gün iki kez", "Aynı günü iki kez yazmıştı", "It wrote the same day twice"),
+    (r"JSON okunamadı|plan boş", "İlk cevabı eksik ya da okunamaz durumdaydı", "Its first answer was incomplete or unreadable"),
+]
+
+
+def gorunen_duzeltmeler(ilk_hatalar: list[str], geri_gelen: list[dict], dil: str) -> list[str]:
+    """Ekranda 'koç neyi düzeltti?' listesi: ilk taslaktaki gerçek hatalar, sade cümlelerle.
+    geri_gelen: ilk taslakta unutulup düzeltmeden sonra plana giren işler."""
+    en, sonuc = dil == "en", []
+    for h in ilk_hatalar:
+        ders = re.search(r"\b[A-ZÇĞİÖŞÜ]{2,5} ?\d{3}\b", h.split(":")[0])
+        for kalip, tr_metin, en_metin in _GORUNEN:
+            if re.search(kalip, h):
+                metin = en_metin if en else tr_metin
+                sonuc.append(f"{ders.group(0)}: {metin}" if ders else metin)
+    for i in geri_gelen:
+        sonuc.append(f"{i['ders']}: " + (f"It forgot '{i['baslik']}'" if en else f"'{i['baslik']}' unutulmuştu"))
+    return list(dict.fromkeys(sonuc))[:6]
 
 
 def _onceki_metni(onceki: list[dict]) -> str:
@@ -359,12 +426,17 @@ def _onceki_metni(onceki: list[dict]) -> str:
 def planla(model: str, veri: dict, mesaj: str = "", sohbet: list[dict] | None = None,
            tercihler: list[str] | None = None, durumlar: dict[str, str] | None = None,
            onceki: list[dict] | None = None, yapilanlar: list[str] | None = None, dil: str = "tr",
-           simdi: datetime | None = None, bitis_ani: float | None = None, soru_serbest: bool = True, dusunme: str = DUSUNME) -> dict:
-    """Tek bir modelle cevabı hazırlar. Karşılaştırma testi de aynı fonksiyonu kullanır."""
+           simdi: datetime | None = None, bitis_ani: float | None = None, soru_serbest: bool = True, dusunme: str = DUSUNME, sor=None,
+           takma_adlar: dict[str, str] | None = None) -> dict:
+    """Tek bir modelle cevabı hazırlar. Karşılaştırma testi de aynı fonksiyonu kullanır
+    (sor: kota dolunca bekleyen json_sor)."""
+    sor = sor or json_sor
     ortam = Ortam(veri, simdi or datetime.now(), durumlar)
     parcalar = [ortam.anlat()]
     if tercihler:
         parcalar.append("Kalıcı tercihleri:\n" + "\n".join(f"- {str(t)[:200]}" for t in tercihler[:15]))
+    if takma_adlar is not None:  # uygulama hep gönderir; karşılaştırma testi göndermez, talimatı değişmesin
+        parcalar.append(takma_ad_metni(takma_adlar) + "\n" + TAKMA_AD_KURALI)
     if yapilanlar:
         parcalar.append("Yapılanlar (öğrenci işaretledi):\n" + "\n".join(f"- {str(t)[:200]}" for t in yapilanlar[-15:]))
     if onceki:
@@ -384,9 +456,9 @@ def planla(model: str, veri: dict, mesaj: str = "", sohbet: list[dict] | None = 
         if tur and bitis_ani and time.time() > bitis_ani:
             break
         try:
-            y = json_sor(model, TALIMAT, mesajlar, dusunme=dusunme)
+            y = sor(model, TALIMAT, mesajlar, dusunme=dusunme)
         except Exception:
-            if plan is None:
+            if plan is None or sor is not json_sor:  # testte yarım kalan deneme sayılmaz, baştan yapılır
                 raise
             break  # düzeltme isteği başarısız: eldeki planın sağlam kısmı kullanılır
         duzeltme = tur
@@ -415,6 +487,9 @@ def planla(model: str, veri: dict, mesaj: str = "", sohbet: list[dict] | None = 
     if plan is None:
         raise RuntimeError("Model okunabilir bir plan üretemedi.")
 
+    son_eksik = eksik_isler(plan, ortam, kotu)
+    duzeltilenler = gorunen_duzeltmeler(
+        ilk_hatalar or [], [ortam.isler[k] for k in eksik_ilk if plan.gunler and k not in son_eksik], dil) if duzeltme else []
     gunler = []
     for gi, g in sorted(enumerate(plan.gunler), key=lambda x: x[1].tarih):
         cal = []
@@ -428,12 +503,15 @@ def planla(model: str, veri: dict, mesaj: str = "", sohbet: list[dict] | None = 
             gunler.append({"tarih": g.tarih, "gun": GUNLER[date.fromisoformat(g.tarih).weekday()], "yuk": g.yuk,
                            "calismalar": cal})
     return {"cevap": plan.cevap, "secenekler": plan.secenekler[:4], "gunler": gunler,
-            "ileri": ileri_temizle(plan, ortam), "yeni_isler": yeni_isleri_temizle(plan, ortam), "uyarilar": plan.uyarilar,
+            "ileri": ileri_temizle(plan, ortam), "yeni_isler": yeni_isleri_temizle(plan, ortam),
+            "takma_adlar": takma_adlari_temizle(plan.takma_adlar, takma_adlar or {}, ortam.dersler), "uyarilar": plan.uyarilar,
             "tercihler": plan.tercihler, "kisitlar": [k.model_dump() for k in plan.kisitlar],
             "durumlar": [{**d.model_dump(), "ders": _kod(d.ders)} for d in plan.durumlar
                          if d.durum != "bilinmiyor" and _kod(d.ders) in ortam.dersler],
-            "kontrol": {"ilk_hatalar": ilk_hatalar or [], "ilk_eksikler": eksik_ilk, "duzeltme": duzeltme,
-                        "atilan": len(kotu), "eksikler": eksik_isler(plan, ortam, kotu)},
+            "kontrol": {"ilk_hatalar": ilk_hatalar or [], "ilk_eksikler": eksik_ilk,
+                        "ilk_eksik_dersler": [ortam.isler[k]["ders"] for k in eksik_ilk], "duzeltme": duzeltme,
+                        "atilan": len(kotu), "eksikler": son_eksik,
+                        "duzeltilenler": duzeltilenler},
             "model": model.partition(":")[2], "sure": round(sure, 1), "token": {"giris": giris, "cikis": cikis}}
 
 
@@ -484,4 +562,51 @@ def planla_yedekli(**kw) -> dict:
                     modeller.remove(model)
         if not modeller:
             break
+    raise YogunHata(str(son_hata))
+
+
+HAFIZA_TALIMATI = """Bir öğrenci ile çalışma koçunun sesli görüşmesinin yazısını okuyacaksın. Yazı konuşmadan çevrildiği için
+küçük hatalar olabilir. Görevin, bir SONRAKİ görüşmede hatırlanması gerekenleri çıkarmak. Sadece ÖĞRENCİNİN söylediklerini al,
+koçun önerilerini alma, tahmin yürütme.
+- takma_adlar: öğrencinin bir derse verdiği ad ('451'e haberleşme diyorum', ya da hangi ders olduğu belliyken hep böyle
+  söylemesi). Hangi ders olduğu net değilse yazma.
+- durumlar: öğrencinin derste nerede olduğu: baslamadi, konu, pekistirme, soru.
+- ekle: tek kısa cümlelik bilgiler: düzenli işleri ('Salı akşamları kursu var'), alışkanlıkları, nasıl konuşulmasını istediği,
+  önümüzdeki günlere ait programı (göreli günleri tarihe çevir: '4 Ocak akşamı misafiri var'). Zaten bilinenleri ve günlük
+  sohbeti yazma. Sağlık, aile, para gibi özel ayrıntıları yazma; gerekiyorsa sadece 'o gün çalışamaz' de.
+- sil: bilinenler listesinde artık yanlış olan ya da tarihi geçen satırlar, AYNEN.
+Yeni bir şey yoksa listeler boş kalsın. Sadece JSON döndür:
+{"takma_adlar":[{"ders":"KOD","ad":""}],"durumlar":[{"ders":"KOD","durum":"konu"}],"ekle":[""],"sil":[""]}"""
+
+
+def hafiza_cikar(dersler: list[dict], konusma: list[dict], takma_adlar: dict[str, str], bilinen: list[str],
+                 dil: str = "tr", simdi: datetime | None = None) -> dict:
+    """Görüşme bitince çalışır; konuşmayı yavaşlatmaz. Gemini cevap vermezse sıradaki model denenir."""
+    simdi = simdi or datetime.now()
+    kodlar = {_kod(d.get("kod", "")) for d in dersler}
+    metin = "\n".join([
+        f"Bugün: {simdi:%Y-%m-%d} {GUNLER[simdi.weekday()]}",
+        "Dersler: " + "; ".join(f"{d.get('kod')} {d.get('ad', '')}" for d in dersler), takma_ad_metni(takma_adlar),
+        "Bilinenler:", *([f"- {b}" for b in bilinen[:20]] or ["- yok"]), "", "GÖRÜŞME:",
+        *[f"{'Koç' if k.get('rol') == 'model' else 'Öğrenci'}: {str(k.get('metin', ''))[:600]}" for k in konusma[-60:]],
+        "", "'ekle' metinlerini " + ("İngilizce" if dil == "en" else "Türkçe") + " yaz."])
+    son_hata: Exception | None = None
+    for model in _sirayla()[:4]:
+        try:
+            j = json.loads(json_ayikla(json_sor(model, HAFIZA_TALIMATI, [{"rol": "user", "metin": metin}], dusunme="LOW").metin))
+            plan = Plan.model_validate({
+                "takma_adlar": [t for t in j.get("takma_adlar") or [] if t.get("ders") and t.get("ad")],
+                "durumlar": [d for d in j.get("durumlar") or [] if d.get("ders") and d.get("durum")]})
+        except Exception as hata:  # noqa: BLE001
+            print(f"   ↪ hafıza: {model} olmadı → {_neden(hata)}")
+            son_hata = hata
+            continue
+
+        def satirlar(alan):
+            return [x.strip()[:200] for x in j.get(alan) or [] if isinstance(x, str) and x.strip()]
+        return {"takma_adlar": takma_adlari_temizle(plan.takma_adlar, takma_adlar, kodlar),
+                "durumlar": {_kod(d.ders): d.durum for d in plan.durumlar
+                             if d.durum != "bilinmiyor" and _kod(d.ders) in kodlar},
+                "ekle": [x for x in satirlar("ekle") if x not in bilinen][:8],
+                "sil": [x for x in satirlar("sil") if x in bilinen]}
     raise YogunHata(str(son_hata))
